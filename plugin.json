@@ -8,7 +8,7 @@
     "用 episodic-film-showrunner 为我的 6 幕悬疑短片建立《连续性圣经》，按 stage_review 模式做前置确认和可灵 MCP 并发排期。",
     "帮我用 kling-shot-debugger 诊断这段 Prompt：推镜后背景配角消失了，第 1 帧出现多余动作；如果 480p 样片合格请走 draft_to_final_video 升 1080p。"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": [
     "kling",
     "kling-mcp",
