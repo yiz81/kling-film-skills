@@ -1,0 +1,21 @@
+{
+  "skill": "kling-shot-debugger",
+  "cases": [
+    {
+      "id": "trigger-disappearing-bg-actor",
+      "should_trigger": true,
+      "prompt": "我这段 25s 结尾视频跑出来后，镜头推近特写时旁边的配角直接消失了，而且第 1 帧他还在低头掏手机，但我要求他一直就在通话中。帮我改下 Prompt。"
+    },
+    {
+      "id": "trigger-rotated-closeup",
+      "should_trigger": true,
+      "prompt": "人物本来侧躺在后备箱里，但切到面部大特写时模型把他自动回正成站立正脸了，怎么打补丁？"
+    },
+    {
+      "id": "distractor-new-scene",
+      "should_trigger": false,
+      "reason": "Writing a new scene from scratch belongs to kling-director-dsl.",
+      "prompt": "帮我从零写一个 45 秒火车站告别戏的 Kling 4.5 分镜脚本。"
+    }
+  ]
+}

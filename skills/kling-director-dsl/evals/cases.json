@@ -1,0 +1,27 @@
+{
+  "skill": "kling-director-dsl",
+  "cases": [
+    {
+      "id": "trigger-45s-cyberpunk",
+      "should_trigger": true,
+      "prompt": "帮我用 5 段式导演脚本写法，生成一段 45 秒赛博朋克雨夜巷战的 Kling 4.5 英文提示词，要求 862:485，无配乐纯环境音。"
+    },
+    {
+      "id": "trigger-25s-dialogue",
+      "should_trigger": true,
+      "prompt": "写一个 25 秒一镜到底审讯室对峙的分镜脚本，需要锁死审讯官低沉沙哑的中年美音。"
+    },
+    {
+      "id": "distractor-5s-mcp-submit",
+      "should_trigger": false,
+      "reason": "Direct 5s generation and MCP billing/submission belongs to kling-ai-generate-video.",
+      "prompt": "帮我用可灵 4.0 生成一个 5 秒 1080p 的咖啡倒进杯子视频，先看余额再提交。"
+    },
+    {
+      "id": "distractor-debug-patch",
+      "should_trigger": false,
+      "reason": "Diagnosing defects and patching an existing prompt belongs to kling-shot-debugger.",
+      "prompt": "我刚跑出来的 25 秒视频里背景路人推镜后消失了，帮我看看原 Prompt 怎么打补丁。"
+    }
+  ]
+}

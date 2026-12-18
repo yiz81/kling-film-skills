@@ -1,0 +1,21 @@
+{
+  "name": "kling-film-skills",
+  "displayName": "Kling Episodic Film Skills",
+  "version": "2.0.0",
+  "description": "面向可灵 MCP 用户的长时多镜头 AI 影视制作套件（内核硬约束 + 思维激发型按需外挂包）：集成可灵 4.5 Preview 默认优先与多模型条件切换、条件拼版、多幕连续性门禁与专业审片止损。",
+  "suggestedPrompts": [
+    "用 kling-director-dsl 为我写一段 45 秒赛博朋克雨夜追逐戏的 5 段式导演分镜脚本（仅输出剧本与 Lint 校验，不提交生成）。",
+    "用 episodic-film-showrunner 为我的 6 幕悬疑短片建立《连续性圣经》，按 stage_review 模式做前置确认和可灵 MCP 并发排期。",
+    "帮我用 kling-shot-debugger 诊断这段 Prompt：推镜后背景配角消失了，第 1 帧出现多余动作；如果 480p 样片合格请走 draft_to_final_video 升 1080p。"
+  ],
+  "license": "UNLICENSED",
+  "keywords": [
+    "kling",
+    "kling-mcp",
+    "ai-film",
+    "storyboard",
+    "multi-shot",
+    "prompt-engineering",
+    "continuity"
+  ]
+}

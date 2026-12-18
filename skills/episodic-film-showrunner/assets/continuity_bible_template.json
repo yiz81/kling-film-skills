@@ -1,0 +1,79 @@
+{
+  "project_title": "Untitled Episodic AI Film",
+  "workflow_source": "kling-film-skills",
+  "interaction_mode": "stage_review",
+  "delivery_scope": "shot_package",
+  "task_trace_id": "",
+  "target_model": "kling-video-v4_5_preview",
+  "aspect_ratio": "auto",
+  "endpoint_mode": "conditional_auto",
+  "limits": {
+    "max_duration_sec": 45,
+    "max_assets": 4
+  },
+  "cast": {
+    "PROTAGONIST": {
+      "immutable_identity": "Exact age, build, hair, face, base wardrobe",
+      "spoken_language": "Exact language (e.g., Mandarin Chinese / American English)",
+      "voice_lock": "Age/gender/language, pitch/resonance, timbre texture, cadence/pauses, articulation quirks, volume ceiling",
+      "voice_id": ""
+    }
+  },
+  "confirmations": [],
+  "acts": [
+    {
+      "act": 1,
+      "title": "Act 1 Title",
+      "duration_sec": 30,
+      "risk_tier": "low",
+      "recommended_concurrency": 1,
+      "updated_reference_required": true,
+      "reference_asset": "collage_act_01.png",
+      "offscreen_transition": "",
+      "depends": [],
+      "request": {
+        "tool": "image_to_video",
+        "model": "kling-video-v4_5_preview",
+        "resolution": "1080p",
+        "prompt_file": "act_01_prompt.txt",
+        "lint_hash": "",
+        "duration_sec": 30,
+        "audio": true,
+        "first_frame": "collage_act_01.png",
+        "first_frame_sha256": "",
+        "assets": [],
+        "authorization_ref": "",
+        "credits_checked": false
+      },
+      "in_state": {
+        "time_of_day": "late-afternoon overcast",
+        "characters": {
+          "PROTAGONIST": {
+            "injuries": "none",
+            "restraints": "none",
+            "wardrobe": "clean",
+            "props_held": [],
+            "knowledge": "unaware of the intruder",
+            "emotion": "alert but composed"
+          }
+        }
+      },
+      "out_state": {
+        "time_of_day": "late-afternoon overcast",
+        "characters": {
+          "PROTAGONIST": {
+            "injuries": "right-temple scrape",
+            "restraints": "none",
+            "wardrobe": "muddy knees",
+            "props_held": ["flashlight"],
+            "knowledge": "saw the symbol on the cellar door",
+            "emotion": "shaken, breath tight"
+          }
+        }
+      },
+      "out_point_handoff": "Freeze 1 beat before entering the doorway; keep wind ambience active.",
+      "candidates": {},
+      "selected": null
+    }
+  ]
+}

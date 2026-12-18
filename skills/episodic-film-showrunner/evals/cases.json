@@ -1,0 +1,16 @@
+{
+  "skill": "episodic-film-showrunner",
+  "cases": [
+    {
+      "id": "trigger-multi-act-showrunner",
+      "should_trigger": true,
+      "prompt": "我打算拍一个 6 幕的古装悬疑 AI 短片（每幕 45s），帮我先梳理全局连续性圣经、哪几幕要换参考图，以及哪些幕需要并发抽卡。"
+    },
+    {
+      "id": "distractor-single-shot-debug",
+      "should_trigger": false,
+      "reason": "Debugging one broken prompt belongs to kling-shot-debugger.",
+      "prompt": "帮我修一下第 9 幕的 Prompt，红眼反转时男孩老是自己抬头看镜头。"
+    }
+  ]
+}

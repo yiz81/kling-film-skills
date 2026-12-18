@@ -1,0 +1,16 @@
+{
+  "skill": "collage-startframe-builder",
+  "cases": [
+    {
+      "id": "trigger-single-slot-collage",
+      "should_trigger": true,
+      "prompt": "我用的 Kling 4.5 首帧图生视频入口只能传 1 张图，没有主体库槽位，但这一幕有 3 个角色和 1 个农舍门口场景，帮我设计拼版首帧布局和 Prompt 解析约束。"
+    },
+    {
+      "id": "distractor-element-library",
+      "should_trigger": false,
+      "reason": "When user wants to slice a character sheet and create Kling Elements via MCP, use aigc-asset-extractor.",
+      "prompt": "把这张角色七视图切片成单张图，然后上传到可灵主体库建 Element。"
+    }
+  ]
+}

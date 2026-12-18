@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1680" viewBox="0 0 2400 1680">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Hiragino Sans GB", "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
+      .title { font-size: 38px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 20px; font-weight: 400; fill: #475569; }
+      .pill-text { font-size: 16px; font-weight: 600; fill: #FFFFFF; }
+      .pill-dark { font-size: 15px; font-weight: 600; fill: #334155; }
+      .card-title { font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .sub-title { font-size: 17px; font-weight: 700; fill: #1E293B; }
+      .body { font-size: 16px; font-weight: 400; fill: #334155; }
+      .muted { font-size: 15px; font-weight: 500; fill: #64748B; }
+      .code { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 600; fill: #0369A1; }
+      .ret-pill { font-size: 15px; font-weight: 700; fill: #C2410C; }
+      .ret-pill-red { font-size: 15px; font-weight: 700; fill: #B91C1C; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="2400" height="1680" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="80" y="88" class="font title">Kling Episodic Film Skills · 四层混合生产架构</text>
+  <text x="80" y="126" class="font subtitle">融合 5 段式导演脚本、6 维音色质感锁、首帧构图对齐、候选定版哈希门禁与分层精准返修</text>
+
+  <!-- Legend -->
+  <g transform="translate(1510, 66)">
+    <rect x="0" y="0" width="180" height="40" rx="20" fill="#16324F"/>
+    <text x="90" y="26" text-anchor="middle" class="font pill-text">L1 统筹与适配</text>
+
+    <rect x="200" y="0" width="180" height="40" rx="20" fill="#0284C7"/>
+    <text x="290" y="26" text-anchor="middle" class="font pill-text">L2 双轨制备</text>
+
+    <rect x="400" y="0" width="190" height="40" rx="20" fill="#059669"/>
+    <text x="495" y="26" text-anchor="middle" class="font pill-text">L3 门禁与定版</text>
+
+    <rect x="610" y="0" width="200" height="40" rx="20" fill="#EA580C"/>
+    <text x="710" y="26" text-anchor="middle" class="font pill-text">L4 独立分层返修</text>
+  </g>
+
+  <!-- ==================== L1 BAND ==================== -->
+  <rect x="80" y="168" width="1660" height="270" rx="20" fill="#EEF4FA" stroke="#93B4D4" stroke-width="2"/>
+  <rect x="110" y="188" width="440" height="38" rx="19" fill="#16324F"/>
+  <text x="330" y="213" text-anchor="middle" class="font pill-text">L1 · 导演统筹与能力适配 (episodic-film-showrunner)</text>
+
+  <rect x="1280" y="188" width="430" height="38" rx="19" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="1495" y="212" text-anchor="middle" class="font pill-dark">轻量模式：单幕需求可跳过 L1，直通 L2 短链路</text>
+
+  <!-- L1 Card 1 -->
+  <rect x="110" y="246" width="500" height="166" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="110" y="246" width="8" height="166" rx="4" fill="#16324F"/>
+  <text x="138" y="282" class="font card-title">1. 叙事结构与导演决策</text>
+  <text x="138" y="316" class="font body">• 信息分配：观众何时发现什么、删减无效重复镜</text>
+  <text x="138" y="346" class="font body">• 认知边界：明确角色此刻已知事实 (knowledge)</text>
+  <text x="138" y="376" class="font body">• 情绪与留白：定义行为依据与静默/慢节奏段落</text>
+
+  <line x1="615" y1="329" x2="655" y2="329" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+
+  <!-- L1 Card 2 -->
+  <rect x="665" y="246" width="500" height="166" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="665" y="246" width="8" height="166" rx="4" fill="#16324F"/>
+  <text x="693" y="282" class="font card-title">2. 模型能力与入口适配</text>
+  <text x="693" y="316" class="font body">• 核对硬上限：时长 (15–45s)、音频、首帧支持</text>
+  <text x="693" y="346" class="font body">• 资产分流：支持多主体 → aigc-asset-extractor</text>
+  <text x="693" y="376" class="font body">• 仅单图 FIRST_FRAME → 启用拼版首帧策略</text>
+
+  <line x1="1170" y1="329" x2="1210" y2="329" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+
+  <!-- L1 Card 3 -->
+  <rect x="1220" y="246" width="490" height="166" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1220" y="246" width="8" height="166" rx="4" fill="#16324F"/>
+  <text x="1248" y="282" class="font card-title">3. 连续性圣经与依赖分级</text>
+  <text x="1248" y="316" class="font body">• Continuity_Bible：伤情/道具/服化/语种与音色</text>
+  <text x="1248" y="346" class="font body">• 连续动作 (frame:true)：强串行等真实衔接尾帧</text>
+  <text x="1248" y="376" class="font body">• 反打 (fields) 承接状态 · 独立空镜 ([]) 可并行</text>
+
+  <!-- L1 -> L2 Connectors -->
+  <line x1="480" y1="438" x2="480" y2="492" stroke="#1E3A5F" stroke-width="3" marker-end="url(#arrow-navy)"/>
+  <line x1="1330" y1="438" x2="1330" y2="492" stroke="#1E3A5F" stroke-width="3" marker-end="url(#arrow-navy)"/>
+
+  <!-- ==================== L2 BAND ==================== -->
+  <rect x="80" y="500" width="1660" height="430" rx="20" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="2"/>
+  <rect x="110" y="520" width="430" height="38" rx="19" fill="#0284C7"/>
+  <text x="325" y="545" text-anchor="middle" class="font pill-text">L2 · 双轨制备层（左轨定构图真相 → 右轨对齐编译）</text>
+
+  <rect x="1310" y="520" width="400" height="38" rx="19" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="1510" y="544" text-anchor="middle" class="font sub-title" style="fill:#0369A1;">单幕短链路可独立调用，无需建账</text>
+
+  <!-- L2 Left Track -->
+  <rect x="110" y="578" width="760" height="324" rx="16" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="138" y="616" class="font card-title">左轨 · 视觉资产制备</text>
+  <rect x="350" y="592" width="235" height="30" rx="15" fill="#E0F2FE"/>
+  <text x="467" y="612" text-anchor="middle" class="font code">collage-startframe-builder</text>
+  <rect x="598" y="592" width="242" height="30" rx="15" fill="#F1F5F9"/>
+  <text x="719" y="612" text-anchor="middle" class="font muted">或外部 aigc-asset-extractor</text>
+
+  <rect x="138" y="644" width="338" height="184" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="158" y="676" class="font sub-title">首帧与资产选型</text>
+  <text x="158" y="708" class="font body">• 连续动作：取上镜定版尾帧</text>
+  <text x="158" y="738" class="font body">• 新场建立：单幅首帧或主体库</text>
+  <text x="158" y="768" class="font body">• 单图端口：非对称白底拼版</text>
+  <text x="158" y="798" class="font body">• 显式锁定室内/室外封闭空间</text>
+
+  <rect x="504" y="644" width="338" height="184" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="524" y="676" class="font sub-title">确定性合成与核验</text>
+  <text x="524" y="708" class="font code">compose_collage.py</text>
+  <text x="524" y="738" class="font body">• 精确像素合成 1888×1072 PNG</text>
+  <text x="524" y="768" class="font body">• 逐格核对脸/服装/道具/伤口</text>
+  <text x="524" y="798" class="font body">• 严禁预画未生成幕次的场景</text>
+
+  <text x="138" y="874" class="font muted">产出：标准首帧 / 拼版 PNG · 格位映射 · 资产 SHA256</text>
+
+  <!-- Left -> Right Sync Arrow -->
+  <line x1="876" y1="740" x2="942" y2="740" stroke="#0284C7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="909" y="718" text-anchor="middle" class="font sub-title" style="fill:#0284C7; font-size:14px;">构图</text>
+  <text x="909" y="764" text-anchor="middle" class="font sub-title" style="fill:#0284C7; font-size:14px;">对齐</text>
+
+  <!-- L2 Right Track -->
+  <rect x="950" y="578" width="760" height="324" rx="16" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="978" y="616" class="font card-title">右轨 · 导演脚本编译</text>
+  <rect x="1195" y="592" width="195" height="30" rx="15" fill="#E0F2FE"/>
+  <text x="1292" y="612" text-anchor="middle" class="font code">kling-director-dsl</text>
+  <rect x="1405" y="592" width="275" height="30" rx="15" fill="#F1F5F9"/>
+  <text x="1542" y="612" text-anchor="middle" class="font muted">全题材通用 · 留白镜豁免</text>
+
+  <rect x="978" y="644" width="338" height="184" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="998" y="676" class="font sub-title">5 段式导演 DSL 编译</text>
+  <text x="998" y="708" class="font body">• INTENT / LOGIC / AESTHETIC</text>
+  <text x="998" y="738" class="font body">• OPENING 对齐左轨首帧真相</text>
+  <text x="998" y="768" class="font body">• 语种锁 + 6 维音色强制推导</text>
+  <text x="998" y="798" class="font body">• EXECUTION 逐镜 5 层物理细节</text>
+
+  <rect x="1344" y="644" width="338" height="184" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="1364" y="676" class="font sub-title">门禁级 Lint 校验</text>
+  <text x="1364" y="708" class="font code">lint_director_prompt.py</text>
+  <text x="1364" y="738" class="font body">• 拦截缺失模块与改版残留词</text>
+  <text x="1364" y="768" class="font body">• 拦截无音色质感词 / 口音漂移</text>
+  <text x="1364" y="798" class="font body">• 校验时间轴与单镜密度下限</text>
+
+  <text x="978" y="874" class="font muted">产出：生产级英文导演脚本 · lint_hash 指纹</text>
+
+  <!-- L2 -> L3 Connectors -->
+  <line x1="490" y1="930" x2="490" y2="982" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <line x1="1330" y1="930" x2="1330" y2="982" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== L3 BAND ==================== -->
+  <rect x="80" y="990" width="1660" height="620" rx="20" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <rect x="110" y="1010" width="520" height="38" rx="19" fill="#047857"/>
+  <text x="370" y="1035" text-anchor="middle" class="font pill-text">L3 · 联合门禁、外部生成与成片定版层 (防串版核心)</text>
+
+  <!-- L3 Step 1 -->
+  <rect x="110" y="1072" width="370" height="236" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="134" y="1110" class="font card-title">1. 提交前联合校验</text>
+  <text x="134" y="1142" class="font code">validate_continuity.py</text>
+  <text x="134" y="1176" class="font body">• 核对 prompt 的 lint_hash</text>
+  <text x="134" y="1206" class="font body">• 核对首帧与素材文件 SHA256</text>
+  <text x="134" y="1236" class="font body">• 核对上游 selected 定版状态</text>
+  <text x="134" y="1266" class="font body">• 校验入口 limits (时长/音画)</text>
+
+  <line x1="485" y1="1190" x2="515" y2="1190" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- L3 Step 2 -->
+  <rect x="525" y="1072" width="350" height="236" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="549" y="1110" class="font card-title">2. 外部视频生成</text>
+  <text x="549" y="1142" class="font muted">门户 / kling-ai-generate-video</text>
+  <text x="549" y="1176" class="font body">• 高风险动作：2x 并发抽 Seed</text>
+  <text x="549" y="1206" class="font body">• 独立/文戏镜：1x 错峰排队</text>
+  <text x="549" y="1236" class="font body">• 记录提交时 input fingerprint</text>
+  <text x="549" y="1266" class="font body">• 保留候选回执与 PE 文本</text>
+
+  <line x1="880" y1="1190" x2="910" y2="1190" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- L3 Step 3 -->
+  <rect x="920" y="1072" width="370" height="236" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="944" y="1110" class="font card-title">3. 实际成片验收</text>
+  <text x="944" y="1142" class="font muted">人工审片 / 多模态抽帧核验</text>
+  <text x="944" y="1176" class="font body">• 看画面：角色/道具/空间/运动</text>
+  <text x="944" y="1206" class="font body">• 听音频：语种/音色/情绪/混响</text>
+  <text x="944" y="1236" class="font body">• 核对实际出点是否符合 plan</text>
+  <text x="944" y="1266" class="font body">• 填写时间码验收证据 (review)</text>
+
+  <!-- Pass Arrow Step 3 -> Step 4 -->
+  <line x1="1295" y1="1190" x2="1335" y2="1190" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <text x="1315" y="1174" text-anchor="middle" class="font sub-title" style="fill:#059669; font-size:14px;">通过</text>
+
+  <!-- L3 Step 4 -->
+  <rect x="1345" y="1072" width="365" height="236" rx="14" fill="#D1FAE5" stroke="#059669" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="1369" y="1110" class="font card-title" style="fill:#065F46;">4. 定版与状态回写</text>
+  <text x="1369" y="1142" class="font code" style="fill:#047857;">validate_continuity.py --final</text>
+  <text x="1369" y="1176" class="font body">• 写入唯一 selected 候选 ID</text>
+  <text x="1369" y="1206" class="font body">• 记录 video_hash 与实际出点</text>
+  <text x="1369" y="1236" class="font body">• 导出真实清晰尾帧 (frame_hash)</text>
+  <text x="1369" y="1266" class="font body">• 正式解锁下游依赖 &amp; 剪辑交付</text>
+
+  <!-- L3 Bottom Policy Box -->
+  <rect x="110" y="1352" width="1600" height="226" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" stroke-dasharray="8,5"/>
+  <text x="140" y="1392" class="font card-title" style="fill:#065F46;">下游解锁与上游换版重验规则（彻底解决“两条 Seed 乱序完成拿错帧”）</text>
+
+  <rect x="140" y="1416" width="490" height="136" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="160" y="1448" class="font sub-title">① 连续动作镜头 (frame: true)</text>
+  <text x="160" y="1478" class="font body">必须等待上一镜 selected 定版并导出真实衔接帧，</text>
+  <text x="160" y="1506" class="font body">若尾帧模糊或遮挡，前移剪辑点重新验收再接力。</text>
+  <text x="160" y="1534" class="font muted">绝不允许用未验收候选或凭空预画图提前开跑</text>
+
+  <rect x="665" y="1416" width="490" height="136" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="685" y="1448" class="font sub-title">② 正反打 / 同场接续 (fields 继承)</text>
+  <text x="685" y="1478" class="font body">不强制共用首帧，但必须继承上一镜定版后的</text>
+  <text x="685" y="1506" class="font body">道具、伤情、情绪、认知 (knowledge) 与声音状态。</text>
+  <text x="685" y="1534" class="font muted">状态有偏差时先重验或明确修改剧情计划</text>
+
+  <rect x="1190" y="1416" width="490" height="136" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="1210" y="1448" class="font sub-title">③ 独立空镜 / 上游换版重验</text>
+  <text x="1210" y="1478" class="font body">独立换景空镜 ([]) 可提前并行生产提升效率；</text>
+  <text x="1210" y="1506" class="font body">一旦上游重新定版，旧版本依赖在校验阶段自动</text>
+  <text x="1210" y="1534" class="font body">拦截报错，强制下游全部重新对齐版本。</text>
+
+  <!-- ==================== FAIL ROUTE L3 -> L4 ==================== -->
+  <!-- Clean route from Step 3 bottom (x=1105, y=1308) down to y=1330 -> right to x=1785 -> up to L4 intake y=296 -->
+  <path d="M 1105 1308 L 1105 1330 L 1785 1330 L 1785 296 L 1830 296" fill="none" stroke="#EA580C" stroke-width="3" marker-end="url(#arrow-orange)"/>
+  <rect x="1125" y="1312" width="140" height="28" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="1195" y="1331" text-anchor="middle" class="font ret-pill" style="font-size:13px;">验收不通过 → 诊断</text>
+
+  <!-- ==================== L4 RIGHT COLUMN ==================== -->
+  <rect x="1810" y="168" width="520" height="1442" rx="20" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <rect x="1840" y="188" width="460" height="38" rx="19" fill="#C2410C"/>
+  <text x="2070" y="213" text-anchor="middle" class="font pill-text">L4 · 独立诊断与分层返修区 (kling-shot-debugger)</text>
+
+  <!-- L4 Intake Box -->
+  <rect x="1840" y="246" width="460" height="122" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1864" y="280" class="font card-title" style="fill:#9A3412;">异常取证与单变量诊断</text>
+  <text x="1864" y="312" class="font body">• 记录时间码、预期 vs 实际画面/音色偏差、PE 回执</text>
+  <text x="1864" y="342" class="font body">• 禁止“盲抽”与“堆砌冗余锁”；每次只修正一个主因</text>
+
+  <!-- Card A -->
+  <rect x="1840" y="396" width="460" height="214" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1840" y="396" width="8" height="214" rx="4" fill="#EA580C"/>
+  <text x="1868" y="432" class="font card-title">Class A · 随机波动 / PE 路由</text>
+  <text x="1868" y="466" class="font body">症状：输入无矛盾，偶发崩坏或</text>
+  <text x="1868" y="494" class="font body">student PE 把白底拼版当画面推进</text>
+  <text x="1868" y="524" class="font body">策略：保持 Prompt 不变，换 Seed 重抽</text>
+  <rect x="1868" y="548" width="230" height="36" rx="18" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="1983" y="571" text-anchor="middle" class="font ret-pill">← 退回 L3 外部视频生成</text>
+
+  <!-- Card B -->
+  <rect x="1840" y="638" width="460" height="224" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1840" y="638" width="8" height="224" rx="4" fill="#EA580C"/>
+  <text x="1868" y="674" class="font card-title">Class B · 提示词缺状态锁</text>
+  <text x="1868" y="708" class="font body">症状：第 1 帧多余动作、背景人物推镜</text>
+  <text x="1868" y="736" class="font body">消失、躺姿回正、或音色/语种漂移</text>
+  <text x="1868" y="766" class="font body">策略：打最小 Diff 补丁（6 大状态锁）</text>
+  <rect x="1868" y="796" width="265" height="36" rx="18" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="2000" y="819" text-anchor="middle" class="font ret-pill">← 退回 L2 右轨 · 导演 DSL</text>
+
+  <!-- Card C -->
+  <rect x="1840" y="890" width="460" height="224" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1840" y="890" width="8" height="224" rx="4" fill="#EA580C"/>
+  <text x="1868" y="926" class="font card-title">Class C · 首帧与资产冲突</text>
+  <text x="1868" y="960" class="font body">症状：首帧出现多余人物、换装未更新</text>
+  <text x="1868" y="988" class="font body">图，或拼版导致分屏残留</text>
+  <text x="1868" y="1018" class="font body">策略：更换首帧/改单幅图并更新 SHA256</text>
+  <rect x="1868" y="1048" width="265" height="36" rx="18" fill="#FFEDD5" stroke="#FB923C"/>
+  <text x="2000" y="1071" text-anchor="middle" class="font ret-pill">← 退回 L2 左轨 · 视觉资产</text>
+
+  <!-- Card D -->
+  <rect x="1840" y="1142" width="460" height="234" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1840" y="1142" width="8" height="234" rx="4" fill="#B91C1C"/>
+  <text x="1868" y="1178" class="font card-title" style="fill:#991B1B;">Class D · 能力超限或设计失误</text>
+  <text x="1868" y="1212" class="font body">症状：同一复杂长动作连续失败（止损）、</text>
+  <text x="1868" y="1240" class="font body">或入口参数超限</text>
+  <text x="1868" y="1270" class="font body">策略：停止修词，拆镜或换多主体入口</text>
+  <rect x="1868" y="1308" width="285" height="36" rx="18" fill="#FEE2E2" stroke="#F87171"/>
+  <text x="2010" y="1331" text-anchor="middle" class="font ret-pill-red">← 退回 L1 · 导演统筹与适配</text>
+
+  <!-- L4 Bottom Guardrail -->
+  <rect x="1840" y="1406" width="460" height="172" rx="14" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="1864" y="1442" class="font sub-title" style="fill:#9A3412;">返修回环铁律</text>
+  <text x="1864" y="1474" class="font body" style="fill:#7C2D12;">1. 任何返修都必须回到对应层级重走校验</text>
+  <text x="1864" y="1504" class="font body" style="fill:#7C2D12;">   （重跑 lint 与 validate_continuity.py），</text>
+  <text x="1864" y="1534" class="font body" style="fill:#7C2D12;">   严禁修改 Prompt 后直接绕过门禁偷跑。</text>
+  <text x="1864" y="1564" class="font body" style="fill:#7C2D12;">2. 无 PE 回执时禁止凭空臆测内部路由。</text>
+
+  <!-- Clean Return Arrows on channel x=1740..1810 -->
+  <!-- Class A -> L3 Step 2 (y=1190? Let's point cleanly to L3 band right edge x=1742) -->
+  <path d="M 1840 566 L 1762 566 L 1762 1188 L 1744 1188" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-orange)"/>
+  <!-- Class B -> L2 Right Track (x=1710, y=814) -->
+  <path d="M 1840 814 L 1744 814" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-orange)"/>
+  <!-- Class C -> L2 (x=1744, y=900) -->
+  <path d="M 1840 1066 L 1752 1066 L 1752 885 L 1744 885" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-orange)"/>
+  <!-- Class D -> L1 (x=1744, y=329) -->
+  <path d="M 1840 1326 L 1772 1326 L 1772 329 L 1744 329" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-orange)"/>
+</svg>
