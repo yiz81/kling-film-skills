@@ -1,6 +1,6 @@
 # Kling Episodic Film Skills (`kling-film-skills`)
 
-一套面向**可灵 MCP 用户与长时多镜头 AI 影视短片（15s–45s/幕）**的四层产品级 Agent Skill 套件（3 个短链路原子 Skill + 1 个长链路编排 Skill），兼容 Antigravity Plugin、标准 `agentskills.io` 目录规范及可灵官方 MCP 执行门禁。架构全景图见 [kling-film-skills-architecture.png](./docs/kling-film-skills-architecture.png)。
+一套面向**可灵 MCP 用户与长时多镜头 AI 影视短片（15s–45s/幕）**的四层产品级 Agent Skill 套件（3 个短链路原子 Skill + 1 个长链路编排 Skill），遵循标准 `agentskills.io` 规范，**支持 Claude Code、Codex、Cursor、Antigravity、Gemini CLI 等所有主流 Agent 宿主**，并内置可灵官方 MCP 执行门禁。架构全景图见 [kling-film-skills-architecture.png](./docs/kling-film-skills-architecture.png)。
 
 ## 4 个 Skill 分工
 
@@ -23,26 +23,40 @@
   - `pack-action-choreography.md`（L1 打戏/强动作力学：四段物理因果 + 极强运镜锚点 + 过载先减副效果再拆镜）
   - `pack-critic-lens.md`（L4 专业审片视角：`480p` 三点必查 + `1080p` 必复检 + 静音验片 + 单因修改与可见通过条件）
 
-## 安装与打包
+## 安装与打包（支持主流 Agent 宿主）
 
-### 1. 挂载为 Antigravity 插件
-将本仓库目录整体复制到插件目录，在 **Customizations / Plugins** 中启用即可：
+### 1. 通用一键安装（推荐 · `skills` CLI）
+支持 **Claude Code、Codex、Cursor、Antigravity、Gemini CLI、OpenCode** 等遵循 `agentskills.io` 规范的宿主：
 ```bash
-cp -r . ~/.gemini/config/plugins/kling-film-skills
+npx skills add https://github.com/yiz81/kling-film-skills
 ```
 
-### 2. 单独拷贝 Skill 到项目或全局
+### 2. 手动拷贝到指定宿主目录
+先克隆仓库，再按你使用的宿主拷贝 `skills/` 下的 4 个 Skill 目录：
 ```bash
-# 仅拷贝到当前项目工作区
+git clone https://github.com/yiz81/kling-film-skills.git
+cd kling-film-skills
+
+# 通用项目级标准（Codex / Cursor / Antigravity / Gemini CLI 等均自动识别）
 cp -r ./skills/* .agents/skills/
 
-# 或拷贝到全局自定义目录
-cp -r ./skills/* ~/.gemini/config/skills/
+# Claude Code（全局或当前项目）
+cp -r ./skills/* ~/.claude/skills/
+# 或 cp -r ./skills/* .claude/skills/
+
+# OpenAI Codex（全局）
+cp -r ./skills/* ~/.codex/skills/
+
+# Cursor（当前项目）
+cp -r ./skills/* .cursor/skills/
+
+# Antigravity（整包插件模式，或单独拷贝到 ~/.gemini/config/skills/）
+cp -r . ~/.gemini/config/plugins/kling-film-skills
 ```
 
 ### 3. 打包分发（Zip）
 ```bash
-zip -r kling-film-skills.zip plugin.json README.md docs/ skills/
+zip -r kling-film-skills.zip plugin.json LICENSE README.md docs/ skills/
 ```
 
 ## 依赖说明
