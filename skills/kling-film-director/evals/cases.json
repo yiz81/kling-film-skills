@@ -1,0 +1,36 @@
+{
+  "skill": "kling-film-director",
+  "cases": [
+    {
+      "id": "trigger-vague-45-idea",
+      "should_trigger": true,
+      "prompt": "想调用可灵4.5pre去创作，你有啥建议？"
+    },
+    {
+      "id": "trigger-single-scene-45s",
+      "should_trigger": true,
+      "prompt": "帮我写一段 45 秒的雨夜地铁站悬疑追踪分镜脚本，16:9，角色说中文，把人物音色写细，先只出剧本。"
+    },
+    {
+      "id": "trigger-switch-omni-40",
+      "should_trigger": true,
+      "prompt": "这次不用可灵 4.5 拼图了，换可灵 4.0 全能参考，我有 2 张主角正脸图、1 张场景图和 1 个自定义音色，帮我写分镜。"
+    },
+    {
+      "id": "trigger-multi-act-series",
+      "should_trigger": true,
+      "prompt": "我想拍一部 4 幕的古装悬疑连载短片，先帮我整理分幕和人物道具连戏表。"
+    },
+    {
+      "id": "trigger-1080p-defect-repair",
+      "should_trigger": true,
+      "prompt": "帮我修一下刚生成的 1080p 视频：推镜后背景同学消失了，而且体育老师抢拍了，先告诉我哪些不用动再给新提示词。"
+    },
+    {
+      "id": "distractor-element-slicing-only",
+      "should_trigger": false,
+      "reason": "Purely slicing a character turnaround sheet into Kling Elements belongs to aigc-asset-extractor.",
+      "prompt": "把这张角色七视图切片成单张图，上传到可灵主体库建 Element。"
+    }
+  ]
+}

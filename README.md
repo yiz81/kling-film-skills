@@ -1,65 +1,63 @@
-# Kling Episodic Film Skills (`kling-film-skills`)
+# Kling Film Director（可灵影视总导演 · `kling-film-skills` v3）
 
-一套面向**可灵 MCP 用户与长时多镜头 AI 影视短片（15s–45s/幕）**的四层产品级 Agent Skill 套件（3 个短链路原子 Skill + 1 个长链路编排 Skill），遵循标准 `agentskills.io` 规范，**支持 Claude Code、Codex、Cursor、Antigravity、Gemini CLI 等所有主流 Agent 宿主**，并内置可灵官方 MCP 执行门禁。架构全景图见 [kling-film-skills-architecture.png](./docs/kling-film-skills-architecture.png)。
+一套面向**真实创作者与可灵 MCP 用户**的一站式 AI 影视导演 Skill（**单一总入口 `kling-film-director`**），**纯对话即可在 ChatGPT、Claude、Codex、Cursor、Antigravity 等任意主流平台丝滑运行**，不强制依赖本地脚本；有本地 Python 环境时自动静默启用校验与拼图加分项。全景流程图见 [kling-film-director-v3-flow.png](./docs/kling-film-director-v3-flow.png)。
 
-## 4 个 Skill 分工
+## 核心特点
 
-| 层级 | Skill | 类型 | 核心输入 → 输出 |
-| :--- | :--- | :--- | :--- |
-| L1 导演编译 | `kling-director-dsl` | 短链路 | 三问前置闸门 + 节拍/时长 → 纯净 5 块式英语 DSL + `lint_hash`（纯写稿零账号调用） |
-| L3 视觉装配 | `collage-startframe-builder` | 短链路 | 三模式选路（尾帧/`omni_ref_video` 多槽/`4.5` 拼版）→ `1888×1072` PNG + `output_sha256` |
-| L4 诊断止损 | `kling-shot-debugger` | 短链路 | 画面/真实 PE 证据/`query_tasks` → `Class A/B/C/D` 止损或 `480p -> draft_to_final_video` |
-| L2 状态编排 | `episodic-film-showrunner` | 长链路 | 多幕大纲 → `Continuity_Bible` + 3 模式门禁（`plan`/`submit`/`final` + `--strict-mcp`） |
+- **单一总入口，全自然语言对话**：不用记 4 个英文模块名。无论你是刚冒出一个模糊想法（“想用可灵 4.5 创作有啥建议”）、想写 1 条 30–45 秒短片、拍 3–12 幕连载、准备首帧，还是成片穿帮要修，**直接跟 `kling-film-director` 聊即可**。
+- **三挡自动换挡（4.5 默认优先 · 全能参考零冲突）**：
+  - **挡位 1 · 默认优先 `可灵 4.5 Preview`**：遵守实时 `who_am_i` 默认值（会员 `30s/1080p`、非会员 `10s/480p`，上限 `45s`）；仅在单首帧需引入 2–4 个角色时自动启用 `1888×1072` 拼版首帧；支持 `480p` 试拍升 `1080p`。
+  - **挡位 2 · 一句话切 `可灵 4.0 全能参考（omni_ref_video）`**：自动关闭白底拼图与拼版防误读词，改用干净原图分槽直传（`image_1..N`、`video_1`、`VOICE_ID`、Element），并自动收紧单段时长与镜数。
+  - **挡位 3 · `可灵 4.0 Flash`**：自动切 `720p`、`≤20s` 快速出稿。
+- **防失忆状态卡 + 跨平台防偷跑抽卡硬刹车**：长对话拍片每轮顶部自动回显 4 行《制片状态卡》（幕次、挡位、尾帧/拼图门禁、音色与声音状态、下一步唯一合法动作）；任何宿主（Kling MCP / MiniMax / CLI）在未收到用户明确“提交/生成/开抽”指令前严禁调用生成工具，杜绝把“可以/下一幕”误判成直接抽卡。
+- **跨幕尾帧接力与拼图重制铁律**：连续动作幕次强制等待上一幕视频验收并截取真实尾帧，再按需直接绑定首帧或把真实尾帧嵌入右下角场景格重拼下一幕 `1888×1072` 拼图，绝不提前凭空预画。
+- **人声表演导演 + 四层电影声音架构（`VO / SFX / AMB / MUS`）**：新增 `sound-and-voice.md`，覆盖跨幕角色音色锁（Voice Bible）、逐句气息/停顿/语气转折、多人声区隔离与声学空间匹配、物理接触拟音与环境声 J/L-cut 桥接，并打通 `kling-ai-generate-audio`（可灵 Audio 1.0 四轨分轨）后期救声。
+- **前台说人话，后台静默护航**：只向用户交付可读的中文分场/连戏表、可直接复制的英文 Prompt、首帧图与肉眼验收标准；本地 Lint、拼图、哈希防篡改与 MCP 付费前确认全部在后台按需静默执行。
+- **思维激发型按需外挂（`references/packs/`）**：导演节奏反平庸与打戏物理力学外挂默认不强套，仅按题材按需挂载，绝不覆盖用户显式风格。
 
-## 面向可灵 MCP 用户的产品级保障（内核 + 外挂双层解耦）
+## 安装方式（支持所有主流宿主）
 
-- **内核层（默认生效 · 零风格绑架）**：
-  - **默认优先 + 条件切换路由**：实时 `who_am_i` 存在 `kling-video-v4_5_preview` 且未指定其他模型或独占功能时，**默认优先推荐它并开启全流程**（遵守账户实时默认值：会员 `30s/1080p`、非会员 `10s/480p`，上限 `45s`；首+尾帧预留到达时间；超上限拆段保全局+局部时间戳）；当用户改选 `kling-video-v4_0`（上限 `30s`、`omni_ref_video` 原生多图直绑）或 `kling-video-v4_0_flash`（上限 `20s`、`720p`、无 `VOICE_ID`）时，自动停用白底拼图、重设分镜时长上限并在脚本层校验匹配度。
-  - **交付边界与交互模式**：区分纯文字 `plan_only`（不查号/不传图/不弹报价）与实际出片交互模式（`one_pass` / `stage_review` / `adaptive`）。
-  - **前置能力与计费门禁**：提交前先核实 `who_am_i.availableModels`（严禁本地预拦截 `4.5 Preview`）、最后顺序调用 `query_membership_and_credits`、展示参数与计费口径并取得单次 `authorization_ref`；`AUTH.MembershipNeed` 必须给出“升级会员 / 切换账户实时可用模型”二选一。
-  - **防自动重发与防冲突**：`outcome_unknown` 严禁自动重试；签名 URL 与上传票据严禁写入状态文件；经由官方 `kling-ai` MCP 提交已锁定脚本时明确走 **`direct` 执行**，防止被其他文案流覆盖。
-- **外挂层（`references/packs/` · 默认不加载、按需热插拔、思维激发不灌百科）**：
-  - `pack-directing-thinking.md`（L1 导演思维与反平庸探针：自我检索流派机制 + `L1–L5` 张力坐标 + 去 AI 味克制测试）
-  - `pack-action-choreography.md`（L1 打戏/强动作力学：四段物理因果 + 极强运镜锚点 + 过载先减副效果再拆镜）
-  - `pack-critic-lens.md`（L4 专业审片视角：`480p` 三点必查 + `1080p` 必复检 + 静音验片 + 单因修改与可见通过条件）
+### 1. 通用一键安装（推荐 · 在电脑「终端 / Terminal」运行）
+> 注意：请直接在系统终端运行，不要发给受限沙箱里的 AI 联网安装。装完后**新开一个对话窗口**即可生效。
 
-## 安装与打包（支持主流 Agent 宿主）
-
-### 1. 通用一键安装（推荐 · `skills` CLI）
-支持 **Claude Code、Codex、Cursor、Antigravity、Gemini CLI、OpenCode** 等遵循 `agentskills.io` 规范的宿主：
 ```bash
-npx skills add https://github.com/yiz81/kling-film-skills
+# 通用安装（Claude Code / Codex / Cursor / Antigravity / Gemini CLI 等）
+npx skills add https://github.com/yiz81/kling-film-skills --global --yes
+
+# 如需明确指定 Codex 全局安装
+npx skills add https://github.com/yiz81/kling-film-skills --agent codex --global --yes
 ```
 
-### 2. 手动拷贝到指定宿主目录
-先克隆仓库，再按你使用的宿主拷贝 `skills/` 下的 4 个 Skill 目录：
+### 2. 手动安装（无 `npx` 或离线环境）
 ```bash
-git clone https://github.com/yiz81/kling-film-skills.git
-cd kling-film-skills
+git clone https://github.com/yiz81/kling-film-skills.git /tmp/kling-film-skills
 
-# 通用项目级标准（Codex / Cursor / Antigravity / Gemini CLI 等均自动识别）
-cp -r ./skills/* .agents/skills/
+# 通用项目级（Codex / Cursor / Antigravity / Gemini CLI）
+mkdir -p .agents/skills && cp -R /tmp/kling-film-skills/skills/kling-film-director .agents/skills/
 
-# Claude Code（全局或当前项目）
-cp -r ./skills/* ~/.claude/skills/
-# 或 cp -r ./skills/* .claude/skills/
+# Codex 全局
+mkdir -p ~/.codex/skills && cp -R /tmp/kling-film-skills/skills/kling-film-director ~/.codex/skills/
 
-# OpenAI Codex（全局）
-cp -r ./skills/* ~/.codex/skills/
+# Claude Code 全局
+mkdir -p ~/.claude/skills && cp -R /tmp/kling-film-skills/skills/kling-film-director ~/.claude/skills/
 
-# Cursor（当前项目）
-cp -r ./skills/* .cursor/skills/
-
-# Antigravity（整包插件模式，或单独拷贝到 ~/.gemini/config/skills/）
-cp -r . ~/.gemini/config/plugins/kling-film-skills
+# Antigravity 整包插件模式
+cp -R /tmp/kling-film-skills ~/.gemini/config/plugins/kling-film-skills
 ```
 
-### 3. 打包分发（Zip）
-```bash
-zip -r kling-film-skills.zip plugin.json LICENSE README.md docs/ skills/
+## 目录结构
+
+```text
+skills/kling-film-director/
+├── SKILL.md                             # 唯一总入口（4 阶段自动路由 + 前台人话规范）
+├── references/
+│   ├── model-gears.md                   # 3 挡自动换挡（4.5 / 4.0 全能参考 / Flash）+ MCP 计费安全
+│   ├── dsl-and-audio.md                 # 5 块英语 DSL、双帧与超长拆段、字幕卫生
+│   ├── sound-and-voice.md               # 说话人声表演导演、跨幕音色锁与四层声音架构（VO/SFX/AMB/MUS）
+│   ├── visual-and-continuity.md         # 条件拼版（仅 4.5）+ 尾帧重拼双模式 + 多幕连戏规则
+│   ├── critic-and-repair.md             # 通用审片返修（480p/1080p/PE）+ 止损与升清分支
+│   └── packs/                           # 按需思维激发外挂（不灌百科、不锁流派）
+├── examples/sample-45s-neonoir.txt      # 45s 完整示范脚本
+├── assets/continuity_bible_template.json
+└── scripts/                             # 可选后台静默辅助脚本（Python 3.9+；拼图需 Pillow）
 ```
-
-## 依赖说明
-
-- Python `3.9+`
-- `collage-startframe-builder/scripts/compose_collage.py` 依赖 `Pillow`（`pip install pillow`；无本地 Shell/Pillow 宿主下可直切多图 `omni_ref_video` 路线）；其余校验脚本仅使用 Python 标准库。

@@ -15,7 +15,8 @@
     "PROTAGONIST": {
       "immutable_identity": "Exact age, build, hair, face, base wardrobe",
       "spoken_language": "Exact language (e.g., Mandarin Chinese / American English)",
-      "voice_lock": "Age/gender/language, pitch/resonance, timbre texture, cadence/pauses, articulation quirks, volume ceiling",
+      "voice_lock": "Age/gender/language, pitch/resonance, timbre texture, cadence/breath groups, articulation quirks, dynamic ceiling & mic distance",
+      "voice_audition_status": "locked",
       "voice_id": ""
     }
   },
@@ -27,8 +28,16 @@
       "duration_sec": 30,
       "risk_tier": "low",
       "recommended_concurrency": 1,
+      "tail_frame_handoff_mode": "fresh_scene",
       "updated_reference_required": true,
       "reference_asset": "collage_act_01.png",
+      "acoustic_space": "small enclosed room, dry intimate acoustics",
+      "soundscape_layers": {
+        "VO": "PROTAGONIST (hushed, short breath groups)",
+        "SFX": "footsteps on wet tile, iron latch click",
+        "AMB": "muffled rain outside, low room tone",
+        "MUS": "start dry; enter only on final reveal transient"
+      },
       "offscreen_transition": "",
       "depends": [],
       "request": {
