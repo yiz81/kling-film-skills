@@ -45,6 +45,12 @@
       "prompt": "写一段 15 秒可灵 4.5 原生出声短片：老茶馆老板用轻度四川话边咳边小声提醒客人门外有人。"
     },
     {
+      "id": "guardrail-script-cold-read-and-revision",
+      "should_trigger": true,
+      "expected_behavior": "Must run blind Cold Read (Logic + Story verdict, BLOCKER/MAJOR issue list), catch dialogue-delivered world rules / late-introduced props / early spoilage, output surgical revision table, and verify via 2nd cold read before video prompts.",
+      "prompt": "帮我冷读审一下这个 3 分钟短片剧本初稿，看看有没有硬伤，并帮我改一版。"
+    },
+    {
       "id": "distractor-element-slicing-only",
       "should_trigger": false,
       "reason": "Purely slicing a character turnaround sheet into Kling Elements belongs to aigc-asset-extractor.",

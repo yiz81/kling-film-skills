@@ -19,7 +19,7 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
    In any active script or multi-act project (Stage 2–4), start every substantive reply with a compact 4-line status header so long conversations never drift off-workflow:
    ```text
    【制片状态】当前：Stage X · 第 N 幕（共 M 幕）｜挡位：4.5 Preview / 4.0 全能参考 / Flash
-   【连戏门禁】上幕验收：✅/⏳｜真实尾帧已截：✅/⏳/不适用｜本幕首帧/拼图：✅/⏳
+   【剧本与连戏】剧本冷读：✅已过/⏳待冷读/定稿跳过｜上幕验收：✅/⏳｜真实尾帧：✅/⏳/不适用｜本幕首帧/拼图：✅/⏳
    【声音状态】人声/方言模块（有对白必经）：✅已应用/无对白｜四层声音（VO/SFX/AMB/MUS）：✅/⏳
    【下一步】<唯一合法的下一个动作；严禁跳步>
    ```
@@ -42,7 +42,8 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
 
 1. **Stage 1 — Ideation & Advice (模糊想法 / 问“用可灵 4.5 创作有啥建议”):**
    - Never run account checks or dump specs. Propose **2–3 concrete filmable ideas** showcasing Kling 4.5 Preview's long-shot acting & pacing strengths, then ask at most **2 light questions** (题材/情绪？单条 30–45 秒还是 3 幕以上连载？).
-2. **Stage 2 — Readable Plan, Continuity & Voice Bible (定分场 / 连戏表 / 锁音色):**
+2. **Stage 2 — Script Craft, Cold Read & Continuity Alignment (写/判/改剧本 + 定分场/连戏/音色):**
+   - **Mandatory When Writing, Revising, or Judging a Script (原子模块 · 必经):** Whenever the user asks to write a new script, revise a draft, or judge/critique a script, **MUST** read [script-craft-and-cold-read.md](./references/script-craft-and-cold-read.md) and run the full **Write -> 1st Blind Cold Read (`Logic/Story` verdict + `BLOCKER/MAJOR` list) -> Surgical Revision Table -> 2nd Cold Read anti-regression** gate before advancing to visual assets or video prompts. *(If the user brings a locked final script and asks straight for prompts, respect Specificity Gate and offer cold read only as an optional check.)*
    - For a single scene: give a concise **Chinese beat sheet** (time ranges, actions, spoken lines & voice feel, ambient/foley mood) and ask for quick confirmation + optional reference images.
    - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible，含方言/语种与浓度）** for every speaking role, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
 3. **Stage 3 — Auto-Gear Production (逐幕出成品 + 声音导演 + 硬门禁):**
