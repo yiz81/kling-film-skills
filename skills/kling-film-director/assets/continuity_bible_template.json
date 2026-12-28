@@ -15,8 +15,10 @@
     "PROTAGONIST": {
       "immutable_identity": "Exact age, build, hair, face, base wardrobe",
       "spoken_language": "Exact language (e.g., Mandarin Chinese / American English)",
-      "voice_lock": "Age/gender/language, pitch/resonance, timbre texture, cadence/breath groups, articulation quirks, dynamic ceiling & mic distance",
+      "voice_sculpt_mode": "prompt_native",
+      "voice_lock": "Anatomy/age/physical state, pitch/resonance, vocal cord grain, dialect/breath groups, articulation quirks, dynamic ceiling & mic distance",
       "voice_audition_status": "locked",
+      "voice_sample_path": "",
       "voice_id": ""
     }
   },

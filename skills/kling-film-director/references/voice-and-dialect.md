@@ -11,7 +11,23 @@
 | Path | When to Use | How It Works |
 | :--- | :--- | :--- |
 | **Path 1 · Prompt-Sculpted Native Voice** *(Default — One-Pass)* | Standard Kling 4.5 / 4.0 native video generation | Sculpt the voice directly inside the video prompt via the **6-Dimension Acoustic Recipe** (`[LOGIC]` `<ROLE> VOICE LOCK` + `[AUDIO]` delivery) derived from the character's anatomy, age, health/injury, status, and dialect. |
-| **Path 2 · Audio-Model Voice Sculpting (`voice_design` / `voice_clone`)** | Multi-episode series (e.g., 10-ep drama) or whenever the user wants to **audition & lock a truly bespoke reusable voice** | Output a ready-to-run **Voice Design Prompt + 10s Audition Line** for an audio model (e.g., MiniMax `voice_design` / `seed-audio-1.0`, ElevenLabs Voice Design, CosyVoice 3.0, Fish Speech). Once approved, reuse the 5–15s dry sample directly in audio models OR upload it to Kling `voice_create` as a **custom personal `VOICE_ID`**. |
+| **Path 2 · Audio-Model Voice Sculpting (`voice_design` / `voice_clone`)** | Multi-episode series (e.g., 10-ep drama) or whenever the user wants to **audition & lock a truly bespoke reusable voice** | Output the **Sculpting Recipe + 10s 3-Beat Dry Audition Line** below for an audio model (e.g., MiniMax `voice_design` / `seed-audio-1.0`, ElevenLabs Voice Design, CosyVoice 3.0, Fish Speech). **Pause for user approval before calling any audio-generation tool.** Once approved, save the 5–15s dry sample (`voice_sample_path`) to reuse directly OR upload to Kling `voice_create` as a **custom personal `VOICE_ID`**. |
+
+### Concrete Voice Sculpting Recipe & 10s 3-Beat Audition Rule (防糊弄实操模板)
+Never output vague one-liners like `"20yo cold handsome male, deep voice"`. Every sculpted voice (Path 1 or Path 2) MUST specify all 6 acoustic dimensions:
+1. **Anatomy, Age & Physical State:** Age, gender, build, health/fatigue/injury affecting breath (e.g., *20yo slender male weakened by imprisonment, shallow breath but rigid spine*).
+2. **Pitch & Resonance Chamber:** Exact register + placement (*brittle low-mid tenor, narrow chest resonance, cold metallic edge*).
+3. **Vocal Cord Grain:** Surface texture (*dry fatigued rasp, slight throat tightness, zero studio announcer smoothness*).
+4. **Dialect / Language & Intensity:** Native spoken language + `lite/normal/hardcore` regional cadence (*natural conversational Mandarin with restrained northern poise*).
+5. **Emotional Dynamic Range:** Baseline restraint + ceiling (*icy understatement at rest, blade-sharp snap when provoked, never melodramatic shouting*).
+6. **Clean Dry Recording Constraint (Required for Path 2 Samples):** *Close-mic studio-dry clean voice, zero background music, zero room reverb, zero ambient noise*—so the exported 5–15s sample clones cleanly into `voice_create` without noise contamination.
+
+**10-Second 3-Beat Audition Line (Path 2 试音台词铁律 — 35–42 Chinese chars):**
+Design one 10s line containing **3 distinct acting beats** so one audition proves the voice can carry the whole series:
+- *Beat 1 (Flat baseline):* Calm understated opening;
+- *Beat 2 (Physiological turn):* Brief breath/pause or restrained scoff (`……` / `呵`);
+- *Beat 3 (Dynamic landing):* Drop to a hushed threat or taut emotional edge.
+*Example (Pei Jin audition, ~10s):* `「闻大小姐金尊玉贵，跑来这腌臜地儿……（极轻冷笑，停半拍）怎么，怕我死不透，特来补一刀？」`
 
 ---
 

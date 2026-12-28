@@ -10,10 +10,10 @@ Write the final executable prompt in **clean English** (keeping spoken dialogue 
 4. **`[OPENING]`**: Exact frame-1 truth aligned strictly with the start frame (never contradict visible characters).
 5. **`[EXECUTION]`**: Chronological beats using `[CAM] ... -> [STATE IN] ... -> [BLOCK] ... -> [ACT] ... -> [AUDIO/VFX/ENV/TRANS] ...`. Tag intentional minimalist stillness with `[HOLD]` or `[SILENCE]` so pacing breathes without padding fluff.
 
-## 2. Mandatory Language, Spoken Voice Acting & 4-Layer Audio (Read [sound-and-voice.md](./sound-and-voice.md))
+## 2. Mandatory Language, Custom Voice Sculpting & 4-Layer Audio (Read [voice-and-dialect.md](./voice-and-dialect.md) & [sound-and-voice.md](./sound-and-voice.md))
 - **`SPOKEN LANGUAGE LOCK`**: Lock the exact spoken language (`Mandarin Chinese`, `American English`, etc.) and write dialogue in native script. Never write `"Chinese-accented"` when the character speaks Chinese.
-- **`<ROLE> VOICE LOCK`** (copy verbatim from the Stage 2 Voice Bible across all acts—never improvise fresh timbre words per act):
-  `(1) age/gender/language-region, (2) pitch & resonance (baritone/alto/thin high), (3) timbre texture (dry/raspy/breathy/clear/warm), (4) cadence & breath groups, (5) articulation quirks, (6) dynamic ceiling & mic distance`.
+- **`<ROLE> VOICE LOCK`** (sculpted from the character's physicality/age/condition/dialect—never lazy preset shortcuts or vague one-liners; copy verbatim from the Stage 2 Voice Bible across all acts):
+  `(1) anatomy/age/gender/physical state, (2) pitch & resonance chamber, (3) vocal cord grain/texture, (4) dialect/language & breath groups, (5) articulation quirks, (6) dynamic ceiling & mic distance`.
 - **Line-by-Line Vocal Acting:** Write natural spoken phrasing (not textbook prose), anchor physical breath/micro-pauses (`[exhales shakily]`, `...`, `—`), separate multi-speaker registers, declare on-screen vs. off-screen voice, and match vocal acoustics to the physical room (`dry small room`, `concrete reverb`, `wind-buffeted outdoor`).
 - **4-Layer Soundscape (`VO > SFX/Foley > AMB/Room Tone > MUS/Silence`):** Bind Foley to exact physical contacts/materials, bridge room tone across cuts via J/L-cuts, start score dry and enter on physical transients, and prefer vacuum silence (`HARD CUT TO BLACK`) over generic trailer stings.
 

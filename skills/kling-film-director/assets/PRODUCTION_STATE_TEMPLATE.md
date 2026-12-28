@@ -7,9 +7,9 @@
 - **默认挡位**：`Gear 1: kling-video-v4_5_preview`（或 `4.0 全能参考` / `4.0 Flash`）
 - **画幅 / 默认规格**：`16:9` · `30s / 1080p`（以实时 `who_am_i` 为准）
 
-## 角色音色锁（Voice Bible · 跨幕逐字复用）
-- **`<ROLE_1>`**：`<语言/方言与浓度> | <6维 VOICE LOCK 原文> | VOICE_ID: <无/ID>`
-- **`<ROLE_2>`**：`<语言/方言与浓度> | <6维 VOICE LOCK 原文> | VOICE_ID: <无/ID>`
+## 角色音色锁（Voice Bible · 跨幕逐字复用 · 严禁偷懒套预设库）
+- **`<ROLE_1>`**：`捏音色方式: prompt_native / audio_model_sculpted | <语言/方言与浓度> | <6维 VOICE LOCK 原文> | 干声样音: <无/路径> | VOICE_ID: <无/自定义ID>`
+- **`<ROLE_2>`**：`捏音色方式: prompt_native / audio_model_sculpted | <语言/方言与浓度> | <6维 VOICE LOCK 原文> | 干声样音: <无/路径> | VOICE_ID: <无/自定义ID>`
 
 ## 分幕接力进度表
 | 幕次 | 时长 | 上幕依赖模式 | 真实尾帧路径 | 首帧/拼图路径 | Prompt 文件 | 验收状态 | 备注 / 不可逆状态变化 |

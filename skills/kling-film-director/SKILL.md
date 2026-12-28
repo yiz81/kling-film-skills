@@ -20,15 +20,15 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
    ```text
    【制片状态】当前：Stage X · 第 N 幕（共 M 幕）｜挡位：4.5 Preview / 4.0 全能参考 / Flash
    【剧本与连戏】剧本冷读：✅已过/⏳待冷读/定稿跳过｜上幕验收：✅/⏳｜真实尾帧：✅/⏳/不适用｜本幕首帧/拼图：✅/⏳
-   【声音状态】人声/方言模块（有对白必经）：✅已应用/无对白｜四层声音（VO/SFX/AMB/MUS）：✅/⏳
+   【声音状态】人声/捏音色（有对白必经）：✅原生现捏/✅音频模型锁样音/无对白｜四层声音（VO/SFX/AMB/MUS）：✅/⏳
    【下一步】<唯一合法的下一个动作；严禁跳步>
    ```
    *(If working in a local project folder for a multi-act film, also keep a lightweight `PRODUCTION_STATE.md`—see [PRODUCTION_STATE_TEMPLATE.md](./assets/PRODUCTION_STATE_TEMPLATE.md)—updated after each act/gate so new chat sessions or compacted contexts resume without losing state.)*
 2. **Universal Hard-Stop Generation Gate (跨平台防偷跑抽卡硬刹车):**
-   Applies to **ALL hosts and tools** (Kling MCP, MiniMax Design, CLI, or any image/video/audio generator). **NEVER** call any generation tool unless ALL three conditions hold:
+   Applies to **ALL hosts and tools** (Kling MCP, MiniMax Design, CLI, or any image/video/audio/voice-sculpting tool including `voice_design` & `voice_create`). **NEVER** call any generation tool unless ALL three conditions hold:
    - All stage prerequisites are satisfied (e.g., for Act $N+1$ with continuity handoff, Act $N$ is approved, its real tail frame is extracted, and Act $N+1$'s start frame/collage is rebuilt and shown).
-   - You have paused in a dedicated confirmation turn presenting: **Model/Gear + Input Assets + Complete Prompt + Duration/Resolution/Count**.
-   - The user gives an **explicit submit command** (`提交` / `生成` / `开抽` / `跑吧` / `submit` / `run`). Replies like `可以` / `好` / `继续下一幕` / `按这个思路` ONLY approve planning, scripting, or collage prep—**NEVER** trigger generation.
+   - You have paused in a dedicated confirmation turn presenting: **Model/Gear + Input Assets + Complete Prompt (or Voice Design Recipe + 10s Audition Line) + Duration/Resolution/Count**.
+   - The user gives an **explicit submit command** (`提交` / `生成` / `试音` / `开抽` / `跑吧` / `submit` / `run`). Replies like `可以` / `好` / `继续下一幕` / `按这个思路` ONLY approve planning, scripting, or asset prep—**NEVER** trigger generation.
 3. **Serial Tail-Frame & Collage Rebuild Law (跨幕尾帧接力铁律):**
    For any Act $N+1$ that continues Act $N$'s space or action, **never pre-draw Act $N+1$'s scene or submit Act $N+1$ before Act $N$'s video is approved**. Once Act $N$ passes QA, extract a clean real tail frame from Act $N$'s video first:
    - *No new characters & no visual state change:* bind the real tail frame directly as `first_image`.
@@ -45,7 +45,7 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
 2. **Stage 2 — Script Craft, Cold Read & Continuity Alignment (写/判/改剧本 + 定分场/连戏/音色):**
    - **Mandatory When Writing, Revising, or Judging a Script (原子模块 · 必经):** Whenever the user asks to write a new script, revise a draft, or judge/critique a script, **MUST** read [script-craft-and-cold-read.md](./references/script-craft-and-cold-read.md) and run the full **Write -> 1st Blind Cold Read (`Logic/Story` verdict + `BLOCKER/MAJOR` list) -> Surgical Revision Table -> 2nd Cold Read anti-regression** gate before advancing to visual assets or video prompts. *(If the user brings a locked final script and asks straight for prompts, respect Specificity Gate and offer cold read only as an optional check.)*
    - For a single scene: give a concise **Chinese beat sheet** (time ranges, actions, spoken lines & voice feel, ambient/foley mood) and ask for quick confirmation + optional reference images.
-   - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible，含方言/语种与浓度）** for every speaking role, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
+   - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks—never lazily pull preset catalog voices), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible：含 6 维捏音色配方、方言浓度，以及若用户选择 Path 2 音频模型先捏样音时的 10 秒三拍试音台词与样音路径）**, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
 3. **Stage 3 — Auto-Gear Production (逐幕出成品 + 声音导演 + 硬门禁):**
    - Read [model-gears.md](./references/model-gears.md), [dsl-and-audio.md](./references/dsl-and-audio.md), and [sound-and-voice.md](./references/sound-and-voice.md).
    - **Mandatory When Dialogue Exists (有对白必经 · 原子模块):** Whenever the scene has spoken dialogue (Mandarin, Chinese dialects, or foreign languages), **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) and compile natural colloquial lines, dialect cadence, 2–4 beat arcs, `[ACT]` micro-expressions, and 6-dim `VOICE LOCK` **directly into the native video prompt in one pass** (zero raw `[coughs]` TTS tags, zero separate report). Skip cleanly on silent scenes.

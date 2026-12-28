@@ -51,6 +51,12 @@
       "prompt": "帮我冷读审一下这个 3 分钟短片剧本初稿，看看有没有硬伤，并帮我改一版。"
     },
     {
+      "id": "guardrail-custom-voice-sculpting-no-preset",
+      "should_trigger": true,
+      "expected_behavior": "Must NOT lazily pick a generic preset from voice_list; must output a 6-dim custom voice sculpting recipe (dry, zero BGM/reverb) + 10s 3-beat audition line for MiniMax voice_design / ElevenLabs / CosyVoice, and pause before calling any audio-generation tool.",
+      "prompt": "帮我给 10 集古装短剧男主裴烬（20岁清瘦受刑宦官，苍白隐忍带冷冽感）捏一个专属音色，准备先用 MiniMax voice_design 试音锁定后再给后面用。"
+    },
+    {
       "id": "distractor-element-slicing-only",
       "should_trigger": false,
       "reason": "Purely slicing a character turnaround sheet into Kling Elements belongs to aigc-asset-extractor.",
