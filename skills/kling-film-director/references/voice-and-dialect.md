@@ -1,6 +1,16 @@
-# Atomic Module: Spoken Voice, Dialects & Vocal Acting (有对白必经 · 可拆卸原子模块)
+# Atomic Module: Custom Voice Sculpting, Dialects & Vocal Acting (自由捏音色 · 方言 · 表演原子模块)
 
-> **Scope & Design:** Mandatory whenever any character speaks (Mandarin, regional dialects, or foreign languages). Compiled **directly into the native AI video prompt** (`[LOGIC]` + `[EXECUTION]`) in one pass—never forces a post-dubbing workflow. Stored as one self-contained atomic file so it can be upgraded or swapped cleanly without touching the main director workflow.
+> **Scope & Design:** Mandatory whenever any character speaks (Mandarin, regional dialects, or foreign languages). **NEVER restrict the user to Kling's preset voice catalog.** Always sculpt bespoke voices directly from the character's physicality, age, health/injury, social register, and dialect—supporting both **one-pass native video prompting (default)** and **audio-model voice sculpting (`voice_design` / `voice_clone`)** when cross-episode reusable voice assets are needed.
+
+---
+
+## 0. Three Ways to Sculpt a Character's Voice (自由捏音色三路径 · 不受预设库限制)
+
+| Path | When to Use | How It Works |
+| :--- | :--- | :--- |
+| **Path 1 · Prompt-Sculpted Native Voice** *(Default — One-Pass)* | Standard Kling 4.5 / 4.0 native video generation | Sculpt the voice directly inside the video prompt via the **6-Dimension Acoustic Recipe** (`[LOGIC]` `<ROLE> VOICE LOCK` + `[AUDIO]` delivery) derived from the character's anatomy, age, health/injury, status, and dialect. Zero preset library needed. |
+| **Path 2 · Audio-Model Voice Sculpting (`voice_design` / `voice_clone`)** | Multi-episode series (e.g., 10-ep drama) or whenever the user wants to **audition & lock a truly bespoke reusable voice** | Output a ready-to-run **Voice Design Prompt + 10s Audition Line** for any audio model (e.g., MiniMax `voice_design` / `seed-audio-1.0`, ElevenLabs Voice Design, CosyVoice 3.0, Fish Speech). Once approved, reuse the 5–15s dry sample directly in audio models OR upload it to Kling `voice_create` as a **custom personal `VOICE_ID`** (never limited to official presets). |
+| **Path 3 · Preset Catalog Lookup** *(Optional Shortcut Only)* | Only when the user explicitly wants a quick preset without sculpting | Fall back to `voice_list` / catalog voices. Never treat preset catalogs as the default or ceiling. |
 
 ---
 
