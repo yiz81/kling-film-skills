@@ -20,7 +20,7 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
    ```text
    【制片状态】当前：Stage X · 第 N 幕（共 M 幕）｜挡位：4.5 Preview / 4.0 全能参考 / Flash
    【连戏门禁】上幕验收：✅/⏳｜真实尾帧已截：✅/⏳/不适用｜本幕首帧/拼图：✅/⏳
-   【声音状态】角色音色锁（Voice Bible）：✅/⏳｜四层声音（VO/SFX/AMB/MUS）：✅/⏳
+   【声音状态】人声/方言模块（有对白必经）：✅已应用/无对白｜四层声音（VO/SFX/AMB/MUS）：✅/⏳
    【下一步】<唯一合法的下一个动作；严禁跳步>
    ```
    *(If working in a local project folder for a multi-act film, also keep a lightweight `PRODUCTION_STATE.md`—see [PRODUCTION_STATE_TEMPLATE.md](./assets/PRODUCTION_STATE_TEMPLATE.md)—updated after each act/gate so new chat sessions or compacted contexts resume without losing state.)*
@@ -44,17 +44,18 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
    - Never run account checks or dump specs. Propose **2–3 concrete filmable ideas** showcasing Kling 4.5 Preview's long-shot acting & pacing strengths, then ask at most **2 light questions** (题材/情绪？单条 30–45 秒还是 3 幕以上连载？).
 2. **Stage 2 — Readable Plan, Continuity & Voice Bible (定分场 / 连戏表 / 锁音色):**
    - For a single scene: give a concise **Chinese beat sheet** (time ranges, actions, spoken lines & voice feel, ambient/foley mood) and ask for quick confirmation + optional reference images.
-   - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible）** for every speaking role, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
+   - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible，含方言/语种与浓度）** for every speaking role, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
 3. **Stage 3 — Auto-Gear Production (逐幕出成品 + 声音导演 + 硬门禁):**
    - Read [model-gears.md](./references/model-gears.md), [dsl-and-audio.md](./references/dsl-and-audio.md), and [sound-and-voice.md](./references/sound-and-voice.md).
+   - **Mandatory When Dialogue Exists (有对白必经 · 原子模块):** Whenever the scene has spoken dialogue (Mandarin, Chinese dialects, or foreign languages), **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) and compile natural colloquial lines, dialect cadence, 2–4 beat arcs, `[ACT]` micro-expressions, and 6-dim `VOICE LOCK` **directly into the native video prompt in one pass** (zero raw `[coughs]` TTS tags, zero separate report). Skip cleanly on silent scenes.
    - **Gear 1 (Default Priority — `kling-video-v4_5_preview`):** Preserves live `who_am_i` defaults (member `30s/1080p`, non-member `10s/480p`, range `3–45s`); uses `1888×1072` collage **only** when multi-character frame-1 is needed on single-slot I2V (and rebuilds it with the prior act's real tail frame when continuing a scene).
    - **Gear 2 (One-Sentence Switch — `kling-video-v4_0` / Omni Multi-Ref):** Immediately **disables** white-backed collages and collage-discard prose; binds clean separate files (`image_1..N`, `video_1`, `VOICE_ID`, Elements) and tightens pacing (`<=16s / <=4` cuts, cap `30s`).
    - **Gear 3 (`kling-video-v4_0_flash`):** `720p`, `<=20s`, no `VOICE_ID`.
-   - *Optional Craft Packs & Voice Plug-in (load ONLY if genre/need matches; never override explicit user style):* [pack-directing-thinking.md](./references/packs/pack-directing-thinking.md), [pack-action-choreography.md](./references/packs/pack-action-choreography.md). Whenever a scene has spoken dialogue, regional dialects (`lite/normal/hardcore`), or multilingual acting, invoke the companion **`voice-dialect-director`** skill if installed in the host (defaulting to Adapter A — native video audio); if not installed, follow the built-in spoken-voice rules in [sound-and-voice.md](./references/sound-and-voice.md) seamlessly.
+   - *Optional Craft Packs (load ONLY if genre/need matches; never override explicit user style):* [pack-directing-thinking.md](./references/packs/pack-directing-thinking.md), [pack-action-choreography.md](./references/packs/pack-action-choreography.md).
    - **Delivery & Hard Stop:** Stop cleanly after delivering the prompt if user only wants text (zero account/billing calls). If rendering via Kling MCP or any other host generator, obey **Guardrail #2** (and on Kling MCP: check `who_am_i`, present settings/billing, run `query_membership_and_credits` **last**, wait for explicit submit command, and pass **`direct` execution**).
 4. **Stage 4 — Universal Critic, Audio Rescue & Repair (任意成片审片返修 + 推进下一幕前门禁):**
    - Read [critic-and-repair.md](./references/critic-and-repair.md). Lock passing elements first -> isolate earliest failing beat -> classify `Class A/B/C/D` (stop-loss after 2 failed patches) -> deliver copy-ready patch + visible pass condition.
-   - If visuals pass QA but voice/SFX/mix needs work, offer **Post-Audio Rescue** via `kling-ai-generate-audio` (4-stem `pro` mode) instead of wasting credits re-rolling video.
+   - *(Optional fallback)* Only if a generated video's visuals pass QA completely while its native audio failed, you may suggest rescuing the audio track via `kling-ai-generate-audio` instead of re-rolling video.
    - Only recommend `480p -> draft_to_final_video` (`1080p`) when a `480p` draft passes 3-point QA.
    - **Before advancing to Act $N+1$:** explicitly confirm Act $N$ is accepted, extract its real tail frame if continuous, and rebuild Act $N+1$'s start frame/collage before drafting/submitting Act $N+1$.
 

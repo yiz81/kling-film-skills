@@ -11,7 +11,7 @@
   - **挡位 3 · `可灵 4.0 Flash`**：自动切 `720p`、`≤20s` 快速出稿。
 - **防失忆状态卡 + 跨平台防偷跑抽卡硬刹车**：长对话拍片每轮顶部自动回显 4 行《制片状态卡》（幕次、挡位、尾帧/拼图门禁、音色与声音状态、下一步唯一合法动作）；任何宿主（Kling MCP / MiniMax / CLI）在未收到用户明确“提交/生成/开抽”指令前严禁调用生成工具，杜绝把“可以/下一幕”误判成直接抽卡。
 - **跨幕尾帧接力与拼图重制铁律**：连续动作幕次强制等待上一幕视频验收并截取真实尾帧，再按需直接绑定首帧或把真实尾帧嵌入右下角场景格重拼下一幕 `1888×1072` 拼图，绝不提前凭空预画。
-- **人声表演导演 + 四层电影声音架构（`VO / SFX / AMB / MUS`）**：内置 `sound-and-voice.md`（跨幕音色锁、物理材质拟音与收拍速查、可灵 Audio 1.0 四轨救声），并配套独立可嵌入外挂 Skill **`voice-dialect-director`**（去播音腔、普通话 + 7 大中文方言 + 英/日/韩、三档方言浓度 `lite/normal/hardcore`、2–4 折情绪弧线与生理副语言微表情联动、默认适配可灵原生出声且按需支持 Kling Audio 1.0 / CosyVoice / Fish Speech / Seed TTS）。
+- **原生一步到位的人声/方言模块（必经但可拆卸）+ 四层电影声音架构（`VO / SFX / AMB / MUS`）**：将真实人声与方言表演原子化内嵌在 `references/voice-and-dialect.md`（有对白强制必经、无对白自动跳过、随时可整文件替换升级），覆盖去播音腔、普通话 + 7 大中文方言 + 英/日/韩三档浓度（`lite/normal/hardcore`）、2–4 折情绪弧线、生理微表情联动与语速卡点，**一开始就直接编译进可灵原生视频 Prompt**，并配合 `sound-and-voice.md` 的物理材质拟音与收拍速查表一步出片。
 - **前台说人话，后台静默护航**：只向用户交付可读的中文分场/连戏表、可直接复制的英文 Prompt、首帧图与肉眼验收标准；本地 Lint、拼图、哈希防篡改与 MCP 付费前确认全部在后台按需静默执行。
 - **思维激发型按需外挂（`references/packs/`）**：导演节奏反平庸与打戏物理力学外挂默认不强套，仅按题材按需挂载，绝不覆盖用户显式风格。
 
@@ -53,17 +53,14 @@ skills/kling-film-director/
 ├── references/
 │   ├── model-gears.md                   # 3 挡自动换挡（4.5 / 4.0 全能参考 / Flash）+ MCP 计费安全
 │   ├── dsl-and-audio.md                 # 5 块英语 DSL、双帧与超长拆段、字幕卫生
-│   ├── sound-and-voice.md               # 说话人声表演导演、跨幕音色锁与四层声音架构（VO/SFX/AMB/MUS）
+│   ├── sound-and-voice.md               # 四层电影声音架构（VO/SFX/AMB/MUS）+ 物理材质拟音与收拍速查
+│   ├── voice-and-dialect.md             # 原子化必经模块（可拆卸）：去播音腔 + 7 大方言/英日韩 + 副语言直出原生 Prompt
 │   ├── visual-and-continuity.md         # 条件拼版（仅 4.5）+ 尾帧重拼双模式 + 多幕连戏规则
 │   ├── critic-and-repair.md             # 通用审片返修（480p/1080p/PE）+ 止损与升清分支
 │   └── packs/                           # 按需思维激发外挂（不灌百科、不锁流派）
 ├── examples/sample-45s-neonoir.txt      # 45s 完整示范脚本
-├── assets/continuity_bible_template.json
+├── assets/
+│   ├── continuity_bible_template.json   # 结构化连戏配置（可选）
+│   └── PRODUCTION_STATE_TEMPLATE.md     # 轻量跨会话制片单（10 行 Markdown）
 └── scripts/                             # 可选后台静默辅助脚本（Python 3.9+；拼图需 Pillow）
-
-skills/voice-dialect-director/           # 独立/可嵌入外挂：真实人声、多方言与口语表演导演
-├── SKILL.md                             # 4 步活人说话管线 + 3 路引擎适配器（默认可灵原生出声）
-└── references/
-    ├── dialects-and-languages.md        # 影视三档方言浓度 + 7 大中文方言 + 英/日/韩自然口语词库
-    └── paralinguistics-and-adapters.md  # 生理副语言与微表情映射 + 可灵原生 / Audio 1.0 / TTS 语法适配
 ```
