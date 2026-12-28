@@ -1,7 +1,7 @@
 {
   "name": "kling-film-skills",
   "displayName": "Kling Film Director",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "description": "一站式可灵 AI 影视总导演 Skill：纯对话全平台可用（ChatGPT / Claude / Codex / Cursor / Antigravity），默认优先可灵 4.5 Preview 长镜全流程，支持一句话切换可灵 4.0 全能参考与 4.0 Flash，覆盖灵感策划、分镜脚本、条件拼版、多幕连戏与审片返修。",
   "suggestedPrompts": [
     "想调用可灵 4.5 pre 去创作一条 30 秒短片，你有啥建议？",

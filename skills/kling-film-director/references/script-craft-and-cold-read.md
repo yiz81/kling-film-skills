@@ -27,7 +27,9 @@
 > **Cold Read ≠ Keyword Consistency Check.** Keyword checks catch *"knees vs. hem"* typos; **Cold Read catches judgment errors** (*"Why is this line here? Did the opening spoil the mystery? Did the rule actually pay off?"*).
 
 ### Strict Cold-Read Protocol
-1. **Blind Isolation (盲读隔离):** Read **ONLY the raw script body**—strip away all author intent, outlines, and revision notes. Act strictly as a first-time viewer seeing the film cold.
+1. **Blind Isolation (盲读隔离 — 条件启用独立子 Agent):**
+   - **When the host supports subagents (e.g., `invoke_subagent` / Task tool):** MUST spawn a fresh, isolated subagent for the Cold Read and pass it **ONLY the raw script body**—strip away all author intent, outlines, and revision notes so the critic reads completely cold.
+   - **When the host has no subagent tool:** Read **ONLY the raw script body** in a dedicated cold-read pass as a first-time viewer, ignoring prior drafting notes.
 2. **Dual Verdict (双维度判定):**
    - **Logic (`PASS` / `FAIL`):** Are causality, spatial orientation, prop planting, and rule-testing airtight?
    - **Story (`STRONG` / `PASS` / `WEAK`):** Is tension earned visually without early spoilage, redundant lines, overloaded symbols, or rushed endings?
