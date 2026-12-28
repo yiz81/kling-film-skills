@@ -60,7 +60,7 @@ Never write vague `"cool SFX"` or `"dramatic music"`. Specify **material + actio
 
 ## 3. Custom Voice Sculpting & Cross-Model Audio Routing
 
-Never limit a project to Kling's preset voice catalog—follow the 3 sculpting paths in [voice-and-dialect.md](./voice-and-dialect.md):
+Never lazily pull a generic preset from a platform voice catalog unless the user explicitly hands you a `VOICE_ID`—follow the 2 custom sculpting paths in [voice-and-dialect.md](./voice-and-dialect.md):
 - **Gear 1 (`kling-video-v4_5_preview` — Default One-Pass Native):** Sculpt the voice directly in the prompt via verbatim 6-dim `VOICE LOCK` + 4-layer `[AUDIO/VFX/ENV/TRANS]`. Always keep `audio: true` when dialogue/foley is scripted.
 - **Cross-Episode Custom Voice Asset (MiniMax `voice_design` / ElevenLabs / CosyVoice -> Kling `voice_create`):** Whenever a multi-episode project needs a **custom sculpted, zero-drift voice**, design it first via an audio model's `voice_design` (or clone a real sample) using a character-specific acoustic recipe + 10s audition line; once approved, reuse that sample directly or register it via Kling `voice_create` as a personal `VOICE_ID` for Gear 2 (`kling-video-v4_0` Omni) or Audio 1.0.
 - **Optional Fallback Only (Post-Audio Rescue via `kling-ai-generate-audio`):** Default is always one-pass native video audio. Only if a generated video's visuals pass QA completely while its native audio failed, suggest rescuing the audio track via `kling-ai-generate-audio` (`pro` 4-stem ZIP) instead of re-rolling video.

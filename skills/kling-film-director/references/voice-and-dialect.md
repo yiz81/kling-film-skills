@@ -4,13 +4,14 @@
 
 ---
 
-## 0. Three Ways to Sculpt a Character's Voice (自由捏音色三路径 · 不受预设库限制)
+## 0. Two Ways to Sculpt a Character's Voice (自由捏音色双路径 · 严禁偷懒套预设库)
+
+**Hard Rule:** Never lazily pull a generic preset from a platform voice catalog unless the user explicitly supplies an existing `VOICE_ID`. Always sculpt a bespoke voice from the character's physicality, age, health/injury, status, and dialect:
 
 | Path | When to Use | How It Works |
 | :--- | :--- | :--- |
-| **Path 1 · Prompt-Sculpted Native Voice** *(Default — One-Pass)* | Standard Kling 4.5 / 4.0 native video generation | Sculpt the voice directly inside the video prompt via the **6-Dimension Acoustic Recipe** (`[LOGIC]` `<ROLE> VOICE LOCK` + `[AUDIO]` delivery) derived from the character's anatomy, age, health/injury, status, and dialect. Zero preset library needed. |
-| **Path 2 · Audio-Model Voice Sculpting (`voice_design` / `voice_clone`)** | Multi-episode series (e.g., 10-ep drama) or whenever the user wants to **audition & lock a truly bespoke reusable voice** | Output a ready-to-run **Voice Design Prompt + 10s Audition Line** for any audio model (e.g., MiniMax `voice_design` / `seed-audio-1.0`, ElevenLabs Voice Design, CosyVoice 3.0, Fish Speech). Once approved, reuse the 5–15s dry sample directly in audio models OR upload it to Kling `voice_create` as a **custom personal `VOICE_ID`** (never limited to official presets). |
-| **Path 3 · Preset Catalog Lookup** *(Optional Shortcut Only)* | Only when the user explicitly wants a quick preset without sculpting | Fall back to `voice_list` / catalog voices. Never treat preset catalogs as the default or ceiling. |
+| **Path 1 · Prompt-Sculpted Native Voice** *(Default — One-Pass)* | Standard Kling 4.5 / 4.0 native video generation | Sculpt the voice directly inside the video prompt via the **6-Dimension Acoustic Recipe** (`[LOGIC]` `<ROLE> VOICE LOCK` + `[AUDIO]` delivery) derived from the character's anatomy, age, health/injury, status, and dialect. |
+| **Path 2 · Audio-Model Voice Sculpting (`voice_design` / `voice_clone`)** | Multi-episode series (e.g., 10-ep drama) or whenever the user wants to **audition & lock a truly bespoke reusable voice** | Output a ready-to-run **Voice Design Prompt + 10s Audition Line** for an audio model (e.g., MiniMax `voice_design` / `seed-audio-1.0`, ElevenLabs Voice Design, CosyVoice 3.0, Fish Speech). Once approved, reuse the 5–15s dry sample directly in audio models OR upload it to Kling `voice_create` as a **custom personal `VOICE_ID`**. |
 
 ---
 
