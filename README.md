@@ -11,7 +11,7 @@
   - **挡位 3 · `可灵 4.0 Flash`**：自动切 `720p`、`≤20s` 快速出稿。
 - **防失忆状态卡 + 跨平台防偷跑抽卡硬刹车**：长对话拍片每轮顶部自动回显 4 行《制片状态卡》（幕次、挡位、尾帧/拼图门禁、音色与声音状态、下一步唯一合法动作）；任何宿主（Kling MCP / MiniMax / CLI）在未收到用户明确“提交/生成/开抽”指令前严禁调用生成工具，杜绝把“可以/下一幕”误判成直接抽卡。
 - **跨幕尾帧接力与拼图重制铁律**：连续动作幕次强制等待上一幕视频验收并截取真实尾帧，再按需直接绑定首帧或把真实尾帧嵌入右下角场景格重拼下一幕 `1888×1072` 拼图，绝不提前凭空预画。
-- **人声表演导演 + 四层电影声音架构（`VO / SFX / AMB / MUS`）**：新增 `sound-and-voice.md`，覆盖跨幕角色音色锁（Voice Bible）、逐句气息/停顿/语气转折、多人声区隔离与声学空间匹配、物理接触拟音与环境声 J/L-cut 桥接，并打通 `kling-ai-generate-audio`（可灵 Audio 1.0 四轨分轨）后期救声。
+- **人声表演导演 + 四层电影声音架构（`VO / SFX / AMB / MUS`）**：内置 `sound-and-voice.md`（跨幕音色锁、物理材质拟音与收拍速查、可灵 Audio 1.0 四轨救声），并配套独立可嵌入外挂 Skill **`voice-dialect-director`**（去播音腔、普通话 + 7 大中文方言 + 英/日/韩、三档方言浓度 `lite/normal/hardcore`、2–4 折情绪弧线与生理副语言微表情联动、默认适配可灵原生出声且按需支持 Kling Audio 1.0 / CosyVoice / Fish Speech / Seed TTS）。
 - **前台说人话，后台静默护航**：只向用户交付可读的中文分场/连戏表、可直接复制的英文 Prompt、首帧图与肉眼验收标准；本地 Lint、拼图、哈希防篡改与 MCP 付费前确认全部在后台按需静默执行。
 - **思维激发型按需外挂（`references/packs/`）**：导演节奏反平庸与打戏物理力学外挂默认不强套，仅按题材按需挂载，绝不覆盖用户显式风格。
 
@@ -60,4 +60,10 @@ skills/kling-film-director/
 ├── examples/sample-45s-neonoir.txt      # 45s 完整示范脚本
 ├── assets/continuity_bible_template.json
 └── scripts/                             # 可选后台静默辅助脚本（Python 3.9+；拼图需 Pillow）
+
+skills/voice-dialect-director/           # 独立/可嵌入外挂：真实人声、多方言与口语表演导演
+├── SKILL.md                             # 4 步活人说话管线 + 3 路引擎适配器（默认可灵原生出声）
+└── references/
+    ├── dialects-and-languages.md        # 影视三档方言浓度 + 7 大中文方言 + 英/日/韩自然口语词库
+    └── paralinguistics-and-adapters.md  # 生理副语言与微表情映射 + 可灵原生 / Audio 1.0 / TTS 语法适配
 ```

@@ -16,11 +16,11 @@ Whenever a character speaks across 1+ acts, define their **6-Dimension Voice Loc
 5. **Articulation & Micro-Quirks:** Physical speech habits (`tight-jaw restraint`, `swallowed sentence endings`, `audible dry swallow before speaking`, `subtle vocal fry on low notes`).
 6. **Dynamic Ceiling & Mic Distance:** Volume limit and acoustic intimacy (`hushed under-breath whisper, never shouting`, `close-mic dry intimacy`, `controlled room-level projection, zero operatic melodrama`).
 
-### B. Line-by-Line Vocal Acting (Prosody, Breath & Subtext)
-AI models read textbook prose robotically. Direct every spoken line like a film voice director:
-- **Spoken Colloquial Hygiene:** Write how people actually talk—short breath groups, natural contractions, fragments, and human pauses. Cut literary exposition and translation-ese.
-- **Anchor Breath & Physicality Before/Between Words:** Ground speech with biological markers (`[exhales shakily]`, `sharp inhale through nose`, `dry swallow`, `half-laugh under breath`, `voice catches on the last word`) so dialogue never sounds like a continuous synthetic stream.
-- **Mark Prosody & Inflection Shifts:** Use punctuation as pacing control (`...` = hesitant breath pause; `—` = abrupt self-interruption or cut-off) and specify mid-line emotional turns (e.g., *starts flat and controlled, drops to a tight whisper after the dash*).
+### B. Line-by-Line Vocal Acting, Dialects & Speaking-Rate Timing
+AI models read textbook prose robotically. Whenever a scene has dialogue—especially regional Chinese dialects (东北/川渝/粤语/上海/西北/河南/台湾腔), lived-in Mandarin, or English/Japanese/Korean—load the companion **`voice-dialect-director`** plug-in (`../../voice-dialect-director/SKILL.md`, defaulting to **Adapter A: Native AI Video** with zero `[coughs]` bracket-tag leakage):
+- **Spoken Colloquial Hygiene:** Write how people actually talk—short breath groups, natural contractions, spoken fragments, and `lite` (default) / `normal` / `hardcore` dialect intensity. Cut literary exposition and broadcast-announcer polish.
+- **Anchor Breath & Physicality Before/Between Words:** Split physiological triggers into `[ACT]` (visible micro-expression: sigh, dry cough, swallow, tongue-click) and `[AUDIO]` (quiet weary exhale, hushed murmur, natural particles like `嗯……`/`哎……`/`啧`), giving every line a **2–4 turn emotional arc**.
+- **Speaking-Rate Budget:** Check `3.5–4.2` Chinese chars/sec (`~2.6` English words/sec), `+0.5s` per physiological beat, and `0.5–0.8s` clearance before shot cut so lines never rush or clip.
 - **Tie Voice to Physical Action:** State what the body is doing while speaking (e.g., *speaks without turning around, breath clouding in cold air*; *mutters while tightening bandage with teeth*).
 
 ### C. Multi-Speaker Separation & Lip-Sync Hygiene
@@ -47,6 +47,14 @@ Every shot's `[AUDIO/VFX/ENV/TRANS]` should consciously balance these four layer
 | **2** | **Contact-Bound Foley & SFX** | Bind sound to exact on-screen physical contact + material + transient (e.g., `wet leather boot slapping cold tile`, `heavy iron deadbolt snapping shut`, `steel chisel biting dry pearwood`). Never write vague `"sound effects"`. |
 | **3** | **Room Tone & Ambience** | Continuous spatial bed establishing weather, time, and enclosure (`low 60Hz fluorescent hum + distant subway rumble`; `snow ticking on oiled paper + muffled wind outside`). Bridge across cuts with **J-cuts / L-cuts** so room tone never snaps off unnaturally at a cut. |
 | **4 (Lowest)** | **Score & Vacuum Silence** | **Start dry** when building tension. Anchor any musical entry to a physical transient (door slam, eye-lock, impact). Prefer `vacuum silence` or `HARD CUT TO BLACK` over clichéd trailer stings (`no generic trailer braam`, `no melodramatic synth swell`). |
+
+### Physical-Material Foley & Ending Cadence Quick Reference
+Never write vague `"cool SFX"` or `"dramatic music"`. Specify **material + action + distance** and an explicit ending cadence:
+- **Urban / Drama / Vlog:** distant muffled rain on glass, low AC room hum, ceramic mug thudding onto bare wood, phone buzzing twice on desk, glass door chime.
+- **Period / Action / Wuxia:** wind snapping heavy linen sleeves, heavy rain hammering bluestone, crisp steel unsheathing ring, gravel crunching under wet boots, distant low thunder roll.
+- **Food / Drink / Tactile Macro:** thick liquid glugging over ice, ice cracking cleanly against thick crystal glass, soda fizz sparkling close-mic, hot oil sizzling sharply.
+- **Tech / Product / UI:** matte aluminum fingertip brush, damped magnetic lid snapping shut cleanly, crisp mechanical keystroke, subtle air whoosh.
+- **Ending Cadence (last `0.5–0.8s`):** Indie/warm -> clean guitar chord + finger snap or single piano decay; Tech/sleek -> hard bass cut leaving clean half-second silence; Thriller/action -> single heavy drum transient cutting abruptly into pure rain/wind room tone.
 
 ---
 
