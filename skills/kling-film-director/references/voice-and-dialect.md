@@ -44,10 +44,10 @@ Design one 10s line containing **3 distinct acting beats** so one audition prove
    - Never deliver a line in one flat tone. Map *Opening Tone -> Mid-Line Breath/Physical Turn -> Closing Landing*.
    - **Zero TTS Bracket Leakage in Native Video:** NEVER write `[coughs]`, `[whispering]`, `(sighing)`, or `<strong>` inside the video prompt. Instead, split every physical beat (`~0.4–0.7s`) into **`[ACT]`** (visible micro-expression/body cue) + **`[AUDIO]`** (English acoustic delivery + natural Chinese/native spoken line with lived-in particles like `嗯……`、`哎……`、`啧`、`呼——`、`咳咳`、`欸？`).
    - Reset sustained vocal states explicitly when returning to calm/normal speech; never stack opposing cues (`whispering` + `shouting`, `slow` + `hurried`); at most 1 vocal shift per `8–15` Chinese characters.
-4. **Speaking-Rate Timing Check (语速卡点硬核算):**
-   - **Chinese:** `3.5–4.2` chars/sec (heavy drama/whispers: `2.8–3.4` chars/sec).
-   - **English:** `~2.6` words/sec (`~2.0` words/sec hushed).
-   - Add `+0.5s` per physiological beat (sigh/cough/swallow/chuckle) and reserve `0.5–0.8s` clearance before shot cut.
+4. **Speaking-Rate Timing & Multi-Speaker Hygiene (语速卡点与多人防串音):**
+   - **Chinese:** `3.5–4.2` chars/sec (heavy drama/whispers: `2.8–3.4` chars/sec); **English:** `~2.6` words/sec (`~2.0` hushed). Add `+0.5s` per physiological beat and reserve `0.5–0.8s` clearance before shot cut.
+   - **Multi-Speaker Separation:** Deliberately separate vocal registers/textures between speakers in the same scene (e.g., low dry baritone vs. crisp contralto), stagger turns by `0.4–0.8s`, and explicitly declare **on-screen lip-sync** vs. **off-screen / J-L cut voice**.
+   - **Cross-Act Lock:** Copy each role's 6-dim `VOICE LOCK` verbatim across all acts—never improvise fresh adjectives per act.
 
 ---
 
