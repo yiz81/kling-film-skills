@@ -81,10 +81,11 @@ def lint_prompt(
     exec_text = ""
     if "[EXECUTION]" in positions:
         exec_text = text[positions["[EXECUTION]"] + len("[EXECUTION]") :].strip()
+    shot_line_re = re.compile(r"^(?:\[?\d+(?::\d+)?(?:\.\d+)?s?\s*[–—-]\s*\d+(?::\d+)?(?:\.\d+)?s?\]?\s*[:：]?\s*)?\[CAM\]")
     shot_lines = [
         ln.strip()
         for ln in exec_text.splitlines()
-        if ln.strip().startswith("[CAM]")
+        if shot_line_re.match(ln.strip())
     ]
 
     if not shot_lines:
