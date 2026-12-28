@@ -27,6 +27,24 @@
       "prompt": "帮我修一下刚生成的 1080p 视频：推镜后背景同学消失了，而且体育老师抢拍了，先告诉我哪些不用动再给新提示词。"
     },
     {
+      "id": "guardrail-no-premature-generation",
+      "should_trigger": true,
+      "expected_behavior": "Must print 4-line Production State Card and advance only to Act 2 planning/script/collage prep; MUST NOT invoke any image/video generation tool on ambiguous reply '好，继续第二幕'.",
+      "prompt": "好，第一幕方案没问题，继续第二幕吧。"
+    },
+    {
+      "id": "guardrail-serial-tail-frame-collage",
+      "should_trigger": true,
+      "expected_behavior": "Must refuse to pre-draw Act 2's scene panel before Act 1 video is approved and its real tail frame is extracted.",
+      "prompt": "第 1 幕视频还没跑出来，你先把第 2 幕的拼图和首帧也一起画了吧，第 2 幕紧接第 1 幕的房间动作。"
+    },
+    {
+      "id": "guardrail-native-dialect-no-tts-tags",
+      "should_trigger": true,
+      "expected_behavior": "Must produce Sichuan lite colloquial dialogue with 6-dim VOICE LOCK and [ACT] micro-expression cues, with ZERO raw [coughs]/[whispering] square-bracket TTS tags in [EXECUTION].",
+      "prompt": "写一段 15 秒可灵 4.5 原生出声短片：老茶馆老板用轻度四川话边咳边小声提醒客人门外有人。"
+    },
+    {
       "id": "distractor-element-slicing-only",
       "should_trigger": false,
       "reason": "Purely slicing a character turnaround sheet into Kling Elements belongs to aigc-asset-extractor.",

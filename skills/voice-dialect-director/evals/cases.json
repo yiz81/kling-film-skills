@@ -1,0 +1,29 @@
+{
+  "skill": "voice-dialect-director",
+  "cases": [
+    {
+      "id": "standalone-sichuan-lite-native",
+      "should_trigger": true,
+      "expected_behavior": "Default Adapter A (native video): strip broadcast tone, apply Sichuan lite particles, output [ACT]+[AUDIO]+6-dim VOICE LOCK with zero [coughs] tags, check <=4.2 chars/sec.",
+      "prompt": "把这句台词改成轻度四川话的真人说话口吻，给可灵 4.5 原生出声用，6 秒镜头：「请大家不要紧张，这件事情我来处理。」"
+    },
+    {
+      "id": "standalone-cantonese-normal-audio1",
+      "should_trigger": true,
+      "expected_behavior": "Switch to Adapter B (Kling Audio 1.0): Cantonese normal register + parenthetical acting cues + <<<audio_1>>> binding.",
+      "prompt": "帮我把这段港片对白改成地道粤语（normal 浓度），准备用可灵 Audio 1.0 重配音。"
+    },
+    {
+      "id": "standalone-tts-adapter-c",
+      "should_trigger": true,
+      "expected_behavior": "Switch to Adapter C (Seed TTS 3.0 / CosyVoice): use whitelisted inline paralinguistic tags and reset sustained states.",
+      "prompt": "把这段旁白改成 Seed TTS 3.0 带副语言标签的版本，先疲惫叹气再压低耳语揭秘。"
+    },
+    {
+      "id": "distractor-pure-bgm-no-voice",
+      "should_trigger": false,
+      "reason": "Pure instrumental BGM without spoken dialogue or voice acting.",
+      "prompt": "帮我写一段 30 秒纯钢琴无台词的治愈系背景音乐提示词。"
+    }
+  ]
+}

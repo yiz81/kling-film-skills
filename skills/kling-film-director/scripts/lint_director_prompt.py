@@ -11,6 +11,23 @@ from typing import Optional
 
 REQUIRED_BLOCKS = ["[INTENT]", "[LOGIC]", "[AESTHETIC]", "[OPENING]", "[EXECUTION]"]
 SPEECH_RE = re.compile(r'DIALOGUE|:\s*"[^"]+"|“[^”]+”|「[^」]+」')
+QUOTED_DIALOGUE_RE = re.compile(r'["“「]([^"”」]{2,})["”」]')
+CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+TTS_BRACKET_LEAK_RE = re.compile(
+    r"\[(?:happy|excited|confident|reassuring|curious|surprised|thoughtful|serious|"
+    r"calm|casual|sad|disappointed|hopeless|distressed|desperate|pleading|sympathetic|"
+    r"guilty|embarrassed|nervous|worried|fearful|panicked|angry|frustrated|disgusted|"
+    r"sarcastic|bored|indifferent|laughing|crying|whispering|shouting|muttering|muffled|"
+    r"stammering|weak|tired|in pain|panting|trembling|soft|slow|very slow|fast|very fast|"
+    r"hurried|slightly hurried|quiet|very quiet|loud|very loud|low pitch|very low pitch|"
+    r"high pitch|very high pitch|laughs|chuckles|giggles|sighs|inhales|inhales deeply|"
+    r"gasps|exhales|exhales sharply|pants|wheezing|coughs|cough|clears throat|swallows|"
+    r"sniffs|snorts|sneezes|yawns|smacks lips|clicks tongue|grunts|groans|scoffs|"
+    r"whimpers|cries|sobs|wails|screams|breath|laughter)\]"
+    r"|\((?:sighing|whispering|chuckling|laughing|panting|gasping|break|long-break)\)"
+    r"|</?(?:strong|laughter)>",
+    re.IGNORECASE,
+)
 HOLD_TAG_RE = re.compile(r"\[(?:HOLD|SILENCE|MINIMAL)\]", re.IGNORECASE)
 TIMBRE_KEYWORDS = (
     "baritone", "tenor", "alto", "soprano", "bass", "register", "pitch",
@@ -170,6 +187,25 @@ def lint_prompt(
                     warnings.append(
                         f"ACCENT_LANGUAGE_DRIFT: '{vl[:55]}...' uses '-accented'; ensure target spoken language is locked explicitly."
                     )
+
+    # 5b. Native-video TTS tag leak check & spoken dialogue pacing check
+    leaked_tags = sorted(set(TTS_BRACKET_LEAK_RE.findall(exec_text)))
+    if leaked_tags:
+        errors.append(
+            f"TTS_TAG_LEAK_IN_NATIVE_VIDEO: Found raw TTS markup {leaked_tags[:5]} in [EXECUTION]. "
+            "Translate physical/vocal beats into [ACT] micro-expressions + natural-language [AUDIO] prose."
+        )
+
+    quoted_lines = QUOTED_DIALOGUE_RE.findall(exec_text)
+    if quoted_lines and duration > 0:
+        total_cjk = sum(len(CJK_CHAR_RE.findall(q)) for q in quoted_lines)
+        total_en_words = sum(len(re.findall(r"[A-Za-z']+", q)) for q in quoted_lines)
+        est_speech_sec = (total_cjk / 4.2) + (total_en_words / 2.8)
+        if est_speech_sec > duration * 0.85:
+            warnings.append(
+                f"DIALOGUE_OVER_BUDGET: Estimated spoken dialogue (~{est_speech_sec:.1f}s for {total_cjk} CJK chars / "
+                f"{total_en_words} EN words) exceeds 85% of {duration}s clip; trim lines or leave breathing room."
+            )
 
     # 6. Conflict pairs (leftover entity/prop check after edits)
     lower_text = text.lower()
