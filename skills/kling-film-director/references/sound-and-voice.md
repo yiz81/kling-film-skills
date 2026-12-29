@@ -13,7 +13,7 @@ Balance every shot's `[AUDIO/VFX/ENV/TRANS]` in strict priority order:
 | **1 (Highest)** | **Dialogue & Breath (`VO`)** | Always clear and intelligible (authored via [voice-and-dialect.md](./voice-and-dialect.md)); music and dense ambience duck cleanly underneath speech. |
 | **2** | **Contact-Bound Foley & SFX (`SFX`)** | Bind sound to exact on-screen physical contact + material + transient (e.g., `wet leather boot slapping cold tile`, `heavy iron deadbolt snapping shut`). Never write vague `"sound effects"`. |
 | **3** | **Room Tone & Ambience (`AMB`)** | Continuous spatial bed establishing weather, time, and enclosure (`low 60Hz fluorescent hum + distant subway rumble`; `snow ticking on oiled paper + muffled wind outside`). Bridge across cuts with **J-cuts / L-cuts** so room tone never snaps off unnaturally at a cut. |
-| **4 (Lowest)** | **Score & Vacuum Silence (`MUS`)** | **Start dry** when building tension. Anchor musical entry to a physical transient (door slam, eye-lock, impact). Prefer `vacuum silence` or `HARD CUT TO BLACK` over clichéd trailer stings (`no generic trailer braam`, `no melodramatic synth swell`). |
+| **4 (Lowest)** | **Score & Vacuum Silence (`MUS`)** | **Start dry** when building tension. **Multi-act series rule:** default to **zero per-act random BGM** (keep clean dialogue + Foley + consistent room tone so acts never clash musically at seams; lay one unified BGM track in post instead). Avoid double-end long `[HOLD]` freezes across act boundaries (prevents 5–7s dead-air stalls). Prefer `vacuum silence` or `HARD CUT TO BLACK` over clichéd trailer stings (`no generic trailer braam`). |
 
 ---
 

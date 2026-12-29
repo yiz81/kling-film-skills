@@ -6,8 +6,10 @@
 
 ## 1. Writing Rules (怎么「写」出能拍、有张力的好剧本)
 
-1. **One Hard World Rule (唯一硬规则):**
-   Every short film or episode establishes **one** concrete, visually observable rule that gets **tested on screen and delivers an immediate cost** (e.g., *"a single bow only earns a nod; a true-self bow lowers all the lanterns"*, *"calling a spirit's true name erases it from memory"*). Never stack 3 competing gimmicks.
+1. **Human Desire & One Hard World Rule (正常人愿望 + 唯一硬规则):**
+   Ground every story in an immediately relatable human desire and conflict—**never hide behind abstract riddles or cryptic metaphors that leave viewers confused**. Establish at most **one** concrete, visually observable rule that gets **tested on screen and delivers an immediate cost**.
+2. **Review Language Lock (审阅语言锁定):**
+   Keep user-facing Chinese review drafts **100% pure Chinese** (zero awkward Chinese-English mixing, zero subjectless machine-translated lines). Only translate to the target spoken language after the Chinese draft passes cold read.
 2. **Deliver Rules by Action, Never Dialogue (动作交付规则，严禁对白说破):**
    - Never let characters explain world rules aloud. Translate every rule into visible physical progression (e.g., instead of *"the stone door opens when sunset hits the crack"*, write *"the slit of light narrows by one finger... narrows to a hair-line, and the stone door slides open"*).
    - **No Opening 60s Over-Explanation:** Never let voiceover explain what the visuals are already teasing. Let the audience *see* the anomaly first, then drop the revealing line only at the discovery beat.
@@ -30,9 +32,10 @@
 1. **Blind Isolation (盲读隔离 — 条件启用独立子 Agent):**
    - **When the host supports subagents (e.g., `invoke_subagent` / Task tool):** MUST spawn a fresh, isolated subagent for the Cold Read and pass it **ONLY the raw script body**—strip away all author intent, outlines, and revision notes so the critic reads completely cold.
    - **When the host has no subagent tool:** Read **ONLY the raw script body** in a dedicated cold-read pass as a first-time viewer, ignoring prior drafting notes.
-2. **Dual Verdict (双维度判定):**
+2. **Dual Verdict + Density Check (双维度判定 + 密度核查):**
    - **Logic (`PASS` / `FAIL`):** Are causality, spatial orientation, prop planting, and rule-testing airtight?
-   - **Story (`STRONG` / `PASS` / `WEAK`):** Is tension earned visually without early spoilage, redundant lines, overloaded symbols, or rushed endings?
+   - **Story (`STRONG` / `PASS` / `WEAK`):** Is the human motivation immediately clear (no cryptic riddle-craft), and is tension earned visually without early spoilage, redundant lines, or rushed endings?
+   - **Dialogue / Empty-Shot Density:** Explicitly report approximate spoken/sung share vs. silent/empty-shot share (flag as `MAJOR` if a dialogue/musical piece drifts into `>70%` aimless empty shots).
 3. **Three-Tier Issue List (三级问题单 — 只诊断、先不乱重写):**
    - **`BLOCKER` (Must fix before production):** Contradictory world rule, broken climax beat, missing character motivation, unworkable physical action.
    - **`MAJOR` (Serious craft flaw):**
