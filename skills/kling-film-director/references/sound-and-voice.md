@@ -6,6 +6,8 @@
 
 ## 1. Four-Layer Soundscape Priority (四层电影声音优先级)
 
+Apply only layers needed for this piece. Explicit silence overrides all sound suggestions including ambience and ending cues. No dialogue does not imply a muted soundtrack.
+
 Balance every shot's `[AUDIO/VFX/ENV/TRANS]` in strict priority order:
 
 | Priority | Layer | Rule & Prompting Craft |
@@ -34,7 +36,7 @@ Specify **material + action + distance** and an explicit ending cadence:
 - **Period / Action / Wuxia:** wind snapping heavy linen sleeves, heavy rain hammering bluestone, crisp steel unsheathing ring, gravel crunching under wet boots, distant low thunder roll.
 - **Food / Drink / Tactile Macro:** thick liquid glugging over ice, ice cracking cleanly against thick crystal glass, soda fizz sparkling close-mic, hot oil sizzling sharply.
 - **Tech / Product / UI:** matte aluminum fingertip brush, damped magnetic lid snapping shut cleanly, crisp mechanical keystroke, subtle air whoosh.
-- **Ending Cadence (last `0.5–0.8s`):** Indie/warm -> clean guitar chord + finger snap or single piano decay; Tech/sleek -> hard bass cut leaving clean half-second silence; Thriller/action -> single heavy drum transient cutting abruptly into pure rain/wind room tone.
+- **Optional ending examples (last `0.5–0.8s`):** Indie/warm -> clean guitar chord + finger snap or single piano decay; Tech/sleek -> hard bass cut leaving clean half-second silence; Thriller/action -> single heavy drum transient cutting abruptly into pure rain/wind room tone.
 
 ---
 

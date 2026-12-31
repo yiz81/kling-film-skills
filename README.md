@@ -1,6 +1,8 @@
-# Kling Film Director（可灵影视总导演 · `kling-film-skills` v3）
+# Kling Film Director（可灵影视总导演 · `kling-film-skills` v3.9.0）
 
 一套面向**真实创作者与可灵 MCP 用户**的一站式 AI 影视导演 Skill（**单一总入口 `kling-film-director`**），**纯对话即可在 ChatGPT、Claude、Codex、Cursor、Antigravity 等任意主流平台丝滑运行**，不强制依赖本地脚本；有本地 Python 环境时自动静默启用校验与拼图加分项。全景流程图见 [kling-film-director-v3-flow.png](./docs/kling-film-director-v3-flow.png)。
+
+[更新日志](CHANGELOG.md) · [创意开发入口](skills/kling-film-director/references/idea-lab.md) · [十场戏的改稿实验](skills/kling-film-director/references/scene-studies.md)
 
 ## 核心特点
 

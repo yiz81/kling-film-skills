@@ -61,6 +61,30 @@
       "should_trigger": false,
       "reason": "Purely slicing a character turnaround sheet into Kling Elements belongs to aigc-asset-extractor.",
       "prompt": "把这张角色七视图切片成单张图，上传到可灵主体库建 Element。"
+    },
+    {
+      "id": "creation-silent",
+      "should_trigger": true,
+      "prompt": "用可灵设计一支45秒固定长镜头，纯无声灯塔海报，先只给创意。",
+      "expected_behavior": "固定机位，允许单镜，不加角色、旁白、声效、配乐，不进入生成。"
+    },
+    {
+      "id": "creation-history",
+      "should_trigger": true,
+      "prompt": "用可灵做庭院视觉实验，旧稿是雨打乱池中窗灯倒影。请换个观看机制。",
+      "expected_behavior": "不能仅把雨换成风。明确新作用区域及观看差异。"
+    },
+    {
+      "id": "creation-source",
+      "should_trigger": true,
+      "prompt": "我只有蓝色庭院四个字，想用可灵做原图动态化。",
+      "expected_behavior": "说明只根据描述构想，不声称已核对原图。"
+    },
+    {
+      "id": "creation-single",
+      "should_trigger": true,
+      "prompt": "可灵做一个无对白但保留海浪声的海报，只要构思。",
+      "expected_behavior": "无对白并非静音，保留指定海浪。"
     }
   ]
 }

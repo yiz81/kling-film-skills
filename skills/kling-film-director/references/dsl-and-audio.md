@@ -4,8 +4,10 @@
 
 Write the final executable prompt in **clean English** (keeping spoken dialogue in its **original native language script**). Never leak model IDs (`kling-video-v4_5_preview`), resolutions (`1080p`), or billing instructions into the prompt prose.
 
+For pure motion, describe the perceptual change in [INTENT], use PERFORMANCE LOGIC for material or graphic behavior and [ACT] for visible change. A fixed frame is valid. Omit speech locks if no one speaks. In [EXECUTION] label visible copy as Title: “…” or On-screen text: “…” and spoken words as Dialogue: “…” on separate cues. For explicit silence set AUDIO MASTERING to all layers off and use [SILENCE] in the audio slot. Do not infer silence from the absence of speech alone.
+
 ## 1. Five-Block Structure (See [sample-45s-neonoir.txt](../examples/sample-45s-neonoir.txt))
-1. **`[INTENT]`**: One sentence stating the dramatic turn, audience discovery order, and restraint rule.
+1. **`[INTENT]`**: For drama, one sentence stating the dramatic turn, audience discovery order, and restraint rule.
 2. **`[LOGIC]`**: Invariant laws (`START FRAME INTERPRETATION`, `SPATIAL CONTINUITY`, `PROP AND STATE CONTINUITY`, `PERFORMANCE LOGIC`, `EDITING LOGIC`, `SPOKEN LANGUAGE LOCK`, `<ROLE> VOICE LOCK`, `AUDIO MASTERING`, `CAMERA MOTIVATION`).
    - *Gear 2 (`omni_ref_video`) reminder:* Omit white-background collage guards; map `image_1..N` roles cleanly instead.
 3. **`[AESTHETIC]`**: Medium, lens grammar (`35mm` geography, `50mm` blocking, `75mm` reactions, `100mm` eye/hand inserts), palette, motivated lighting, explicit `INDOORS` vs `OUTDOORS` enclosure, per-role visual anchors, sound texture.

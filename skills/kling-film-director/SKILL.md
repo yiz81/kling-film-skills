@@ -6,7 +6,7 @@ description: >-
   creative ideas, single-scene scripts (3s-45s), 3-12 act episodic continuity,
   conditional start-frame collages or multi-slot refs, spoken voice & 4-layer sound
   design, and video/prompt defect repair. 可灵 4.5 / 4.5 pre / 4.0 全能参考短片创作、
-  创作建议、导演分镜脚本、多幕连载连戏、首帧拼版、人声台词与四层声音设计、成片穿帮修复一站式总入口。
+  经典编剧方法、原图改编、创意多样性、影视与非叙事动态视频编排、信息密度审阅、导演分镜脚本、多幕连载连戏、首帧拼版、人声台词与四层声音设计、成片穿帮修复一站式总入口。
 ---
 
 # Kling Film Director（可灵影视总导演）
@@ -41,11 +41,15 @@ Works 100% via pure conversation on **ChatGPT, Claude, Codex, Cursor, Antigravit
 ## 4-Stage Director Workflow (Strict Sequential Gates)
 
 1. **Stage 1 — Ideation & Advice (模糊想法 / 问“用可灵 4.5 创作有啥建议”):**
-   - Never run account checks or dump specs. Propose **2–3 concrete filmable ideas** showcasing Kling 4.5 Preview's long-shot acting & pacing strengths, then ask at most **2 light questions** (题材/情绪？单条 30–45 秒还是 3 幕以上连载？).
+   - For creative exploration, source-image adaptation, or repeated premises, consult [创意开发入口](./references/idea-lab.md) and only the relevant craft notes. Respect the requested medium and scope.
+   - Never run account checks or dump specs. Read [创作分流与多样性](./references/creative-range.md) for ideation, batch planning and review. Follow the user's scope and medium. Offer concrete alternatives whose viewing experiences differ. Ask only for consequential missing choices.
 2. **Stage 2 — Script Craft, Cold Read & Continuity Alignment (写/判/改剧本 + 定分场/连戏/音色):**
+   - When developing premises or solving a writing problem, use [创意开发入口](./references/idea-lab.md) selectively. Skip ideation for a locked script.
+   - Apply [创作分流与多样性](./references/creative-range.md) before writing or reviewing. For motion design, replace dramatic beat sheets with a score of perceptible changes, sound, composition and delivery constraints. Keep the same blind review and generation safeguards.
    - **Mandatory When Writing, Revising, or Judging a Script (原子模块 · 必经):** Whenever the user asks to write a new script, revise a draft, or judge/critique a script, **MUST** read [script-craft-and-cold-read.md](./references/script-craft-and-cold-read.md) and run the full **Write -> 1st Blind Cold Read (`Logic/Story` verdict + `BLOCKER/MAJOR` list) -> Surgical Revision Table -> 2nd Cold Read anti-regression** gate before advancing to visual assets or video prompts. *(If the user brings a locked final script and asks straight for prompts, respect Specificity Gate and offer cold read only as an optional check.)*
-   - For a single scene: give a concise **Chinese beat sheet** (time ranges, actions, spoken lines & voice feel, ambient/foley mood) and ask for quick confirmation + optional reference images.
-   - For **3–12 act series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks—never lazily pull preset catalog voices), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) **跨幕角色音色锁（Voice Bible：含 6 维捏音色配方、方言浓度，以及若用户选择 Path 2 音频模型先捏样音时的 10 秒三拍试音台词与样音路径）**, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
+   - For non-narrative work, the motion score replaces the scene/series deliverables below. Track visual continuity across parts if relevant. Do not invent characters, voice, dramatic turns or sound. Explicit silence means all sound layers off. No dialogue alone still permits requested nonverbal sound. State inapplicable production fields as such.
+   - For a single dramatic scene: give a concise **Chinese beat sheet** (time ranges, actions, spoken lines & voice feel, ambient/foley mood) and ask for quick confirmation + optional reference images.
+   - For **3–12 act narrative series**: read [visual-and-continuity.md](./references/visual-and-continuity.md) and [sound-and-voice.md](./references/sound-and-voice.md) (and **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) whenever any character speaks—never lazily pull preset catalog voices), then output a readable Chinese **《分幕与连戏表》** covering: (a) 6 irreversible character states, (b) only for speaking roles, **跨幕角色音色锁（Voice Bible：含 6 维捏音色配方、方言浓度，以及若用户选择 Path 2 音频模型先捏样音时的 10 秒三拍试音台词与样音路径）**, and (c) which acts require **serial tail-frame / collage rebuild** vs. parallel execution.
 3. **Stage 3 — Auto-Gear Production (逐幕出成品 + 声音导演 + 硬门禁):**
    - Read [model-gears.md](./references/model-gears.md), [dsl-and-audio.md](./references/dsl-and-audio.md), and [sound-and-voice.md](./references/sound-and-voice.md).
    - **Mandatory When Dialogue Exists (有对白必经 · 原子模块):** Whenever the scene has spoken dialogue (Mandarin, Chinese dialects, or foreign languages), **MUST** read [voice-and-dialect.md](./references/voice-and-dialect.md) and compile natural colloquial lines, dialect cadence, 2–4 beat arcs, `[ACT]` micro-expressions, and 6-dim `VOICE LOCK` **directly into the native video prompt in one pass** (zero raw `[coughs]` TTS tags, zero separate report). Skip cleanly on silent scenes.

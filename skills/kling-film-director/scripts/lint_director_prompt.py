@@ -10,8 +10,19 @@ from pathlib import Path
 from typing import Optional
 
 REQUIRED_BLOCKS = ["[INTENT]", "[LOGIC]", "[AESTHETIC]", "[OPENING]", "[EXECUTION]"]
-SPEECH_RE = re.compile(r'DIALOGUE|:\s*"[^"]+"|“[^”]+”|「[^」]+」')
-QUOTED_DIALOGUE_RE = re.compile(r'["“「]([^"”」]{2,})["”」]')
+# Exclude explicitly visual text, never a whole shot that may also contain speech.
+VISUAL_COPY_RE = re.compile(
+    r'(?:\b(?:title(?: card)?|on[- ]screen text|caption|sign reads|visible text)|标题|画面文字|字幕)'
+    r'\s*[:：]?\s*(?:"[^"\n]*"|“[^”\n]*”|「[^」\n]*」)', re.I
+)
+NO_SPEECH_RE = re.compile(
+    r'\b(?:no|without)\s+(?:spoken\s+)?dialogue\b|\bdialogue\s*:\s*none\b|无对白', re.I
+)
+SPEECH_RE = re.compile(
+    r'\bdialogue\b|对白\s*[:：]|[:：]\s*"[^"\n]+"|“[^”\n]+”|「[^」\n]+」'
+    r'|\b(?:says?|asks?|whispers?|shouts?)\s*[:,]?\s*"', re.I
+)
+QUOTED_DIALOGUE_RE = re.compile(r'["“「]([^"”」]{1,})["”」]')
 CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
 TTS_BRACKET_LEAK_RE = re.compile(
     r"\[(?:happy|excited|confident|reassuring|curious|surprised|thoughtful|serious|"
@@ -97,34 +108,14 @@ def lint_prompt(
                     f"MALFORMED_SHOT_{i}: Shot line missing '-> [ACT]' or '-> [AUDIO/VFX/ENV/TRANS]'."
                 )
 
-    # 3. Shot budget & per-shot density (exempting intentional [HOLD]/[SILENCE]/[MINIMAL] shots)
+    # Keep measurable counts and model-specific constraints. Text length and
+    # shot count do not measure story information or perceptual density.
     shot_count = len(shot_lines)
     hold_count = sum(1 for s in shot_lines if HOLD_TAG_RE.search(s))
-    if duration >= 40 and shot_count > 0:
-        if shot_count < 8 and hold_count == 0:
-            warnings.append(
-                f"LOW_SHOT_COUNT: {shot_count} shots for {duration}s; consider 14-21 shots or tag intentional stillness with [HOLD]/[SILENCE]."
-            )
-        elif shot_count > 26:
-            warnings.append(
-                f"HIGH_SHOT_COUNT: {shot_count} shots for {duration}s (~{duration/shot_count:.2f}s/shot) may feel rushed."
-            )
-    elif 15 <= duration <= 25 and shot_count > 12:
-        warnings.append(
-            f"HIGH_SHOT_COUNT: {shot_count} shots in {duration}s; consolidate into 1-8 beats."
-        )
-    elif model == "kling-video-v4_0" and start_frame == "multi_slot" and (duration > 16 or shot_count > 4):
+    if model == "kling-video-v4_0" and start_frame == "multi_slot" and (duration > 16 or shot_count > 4):
         warnings.append(
             f"OMNI_SHOT_BUDGET: {model} multi_slot works best at <=16s and <=4 cuts (got {duration}s, {shot_count} shots)."
         )
-
-    dense_shots = [s for s in shot_lines if not HOLD_TAG_RE.search(s)]
-    if dense_shots:
-        avg_shot_len = sum(len(s) for s in dense_shots) / len(dense_shots)
-        if avg_shot_len < 380:
-            warnings.append(
-                f"LOW_SHOT_DENSITY: Non-hold shots average {avg_shot_len:.0f} chars (<380). Add physical/DOF/acoustic detail or tag intentional minimalism with [HOLD]/[SILENCE]."
-            )
 
     # 4. Start-frame collage guard vs multi_slot guard
     logic_open_low = text[: positions.get("[EXECUTION]", len(text))].lower()
@@ -159,7 +150,8 @@ def lint_prompt(
                 f"MISSING_LOGIC_BLOCK: '{req_logic}' is required in [LOGIC]."
             )
 
-    if SPEECH_RE.search(exec_text):
+    speech_text = NO_SPEECH_RE.sub(" ", VISUAL_COPY_RE.sub(" ", exec_text))
+    if SPEECH_RE.search(speech_text):
         if "SPOKEN LANGUAGE LOCK" not in logic_upper and "LANGUAGE LOCK" not in logic_upper:
             errors.append(
                 "MISSING_LANGUAGE_LOCK: Dialogue detected, but no 'SPOKEN LANGUAGE LOCK' found in [LOGIC]."
@@ -197,7 +189,7 @@ def lint_prompt(
             "Translate physical/vocal beats into [ACT] micro-expressions + natural-language [AUDIO] prose."
         )
 
-    quoted_lines = QUOTED_DIALOGUE_RE.findall(exec_text)
+    quoted_lines = QUOTED_DIALOGUE_RE.findall(speech_text)
     if quoted_lines and duration > 0:
         total_cjk = sum(len(CJK_CHAR_RE.findall(q)) for q in quoted_lines)
         total_en_words = sum(len(re.findall(r"[A-Za-z']+", q)) for q in quoted_lines)
